@@ -293,6 +293,10 @@
   .tm h3{font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:1rem;line-height:1.15}
   .tm .role{color:var(--peach);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin:4px 0}
   .tm .from{color:var(--muted);font-size:.85rem}
+  .flag{display:inline-block;width:20px;height:auto;margin:0 0 2px 7px;vertical-align:middle;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+  .pp{white-space:nowrap}.amp{opacity:.6}
+  .p-grid h2 .flag{width:30px;margin-left:10px}
+  .p-grid .bio-name{margin-top:26px;font-weight:800;font-stretch:112%;text-transform:uppercase;letter-spacing:.06em;color:var(--peach);font-size:.95rem}
   .prof{width:min(960px,100%)}
   .p-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
   .p-grid .pic{aspect-ratio:4/5;border-radius:300px 300px 8px 8px;overflow:hidden;background:radial-gradient(circle at 50% 35%,rgba(234,161,55,.35),transparent 60%),#0f1019;border:1px solid var(--line);display:flex;align-items:flex-end;justify-content:center}
@@ -411,7 +415,6 @@
     <div class="stats reveal">
       <div><b>5</b><small data-t="st.days">days</small></div>
       <div><b data-t="st.n">4th</b><small data-t="st.ed">edition</small></div>
-      <div><b>12</b><small data-t="st.teach">teachers</small></div>
       <div><b>∞</b><small data-t="st.mem">memories</small></div>
     </div>
   </div>
@@ -421,7 +424,7 @@
   <div class="wrap">
     <p class="eyebrow reveal" data-t="team.eyebrow">The team · 2027</p>
     <h2 class="reveal" data-t="team.title" data-html>The <span class="it grad">teachers</span></h2>
-    <p class="lead reveal" data-t="team.lead">12 international teachers in acroyoga, icarians, whips, handstands and more. Open the list and tap each one to meet them.</p>
+    <p class="lead reveal" data-t="team.lead">International teachers in acroyoga, icarians, whips, handstands and more. Open the list and tap each one to meet them.</p>
     <button type="button" class="btn line team-toggle reveal" id="team-toggle" aria-expanded="false" aria-controls="team"><span class="o" data-t="team.show">Meet the teachers</span><span class="c" data-t="team.hide">Hide the teachers</span><span class="arr">↓</span></button>
     <div class="team" id="team" hidden></div>
   </div>
@@ -584,7 +587,7 @@ var ES = {
   "hero.spots":"Plazas","hero.limited":"Muy limitadas","hero.cta":"Reserva tu plaza","hero.cta2":"Ediciones anteriores",
   "nav.team":"Profes","nav.sched":"Cronograma","b.team":"Los profes","b.sched":"Cronograma",
   "team.eyebrow":"El equipo · 2027","team.title":"Los <span class=\"it grad\">profes</span>",
-  "team.show":"Ver los profes","team.hide":"Ocultar los profes","team.lead":"12 profes internacionales de acroyoga, icarios, whips, equilibrios de manos y más. Abre la lista y toca cada uno para conocerlo.",
+  "team.show":"Ver los profes","team.hide":"Ocultar los profes","team.lead":"Profes internacionales de acroyoga, icarios, whips, equilibrios de manos y más. Abre la lista y toca cada uno para conocerlo.",
   "sch.eyebrow":"7 – 11 de julio de 2027","sch.title":"El <span class=\"it grad\">cronograma</span>",
   "sch.lead":"Una guía de cómo fluyen los días. El horario detallado con cada taller se publica antes del evento.",
   "cd.d":"días","cd.h":"horas","cd.m":"min",
@@ -687,25 +690,33 @@ document.querySelectorAll('video.lazyv').forEach(function(v){
 //   bio {en, es} y gallery: lista de fotos que se ven al abrir su ficha.
 var BIO = {en:'Short biography coming soon: where they come from, how they started, what they teach and what to expect from their classes.', es:'Biografía breve muy pronto: de dónde viene, cómo empezó, qué enseña y qué esperar de sus clases.'};
 var SAMPLE = ['img/f7.jpg','img/f11.jpg','img/f24.jpg']; // fotos de ejemplo hasta tener las reales
+var P = function(n){ return 'img/profes/' + n + '.jpg'; };
+var BIO_CONI = {en:'Conitrini embodies the spirit of an adventurous nomad, travelling the globe to master and share the intricacies of acroyoga.\n\nHer world is a perpetual playground, where she explores acrobatics, icarians, dance lifts, gymnastics, theatre, dance and every facet of movement and artistic exploration ✨\n\nTo her, acroyoga is the art of creating connections that go beyond the physical: a silent dialogue that unites souls through play and shared trust.',
+  es:'Conitrini encarna el espíritu de una nómada aventurera que recorre el mundo para profundizar y compartir los secretos del acroyoga.\n\nSu mundo es un patio de juegos permanente, donde explora la acrobacia, los icarios, los dance lifts, la gimnasia, el teatro, la danza y todas las facetas del movimiento y la exploración artística ✨\n\nPara ella, el acroyoga es el arte de crear conexiones que van más allá de lo físico: un diálogo silencioso que une almas a través del juego y la confianza compartida.'};
+var BIO_ROBER = {es:'Disfruto del arte de enseñar y compartir la práctica, los vínculos y la posibilidad de viajar y conocer gente. Ariano en movimiento, hombre de acción: más hacer y menos decir. Me gusta compartir charlas, momentos simples y el mate (ya sabes de dónde soy).\n\nEn mis clases puede haber de todo, pero mi especialidad son los icarios, los whips y whipops, la técnica, el cuidado y, sobre todo, que te lleves una sonrisa disfrutando del proceso de aprendizaje.\n\nSoy profesor desde 2019, formado en las escuelas FLAY (Formación Latinoamericana de Acroyoga) y Partner Acrobatics (Argentina), y hoy formo parte del equipo de FLAY. Y como hay que hacer un poco de todo, también co-creo y participo en festivales y eventos en Argentina, Uruguay, Chile y Europa.\n\nNos vemos en alguna parte del mundo. ¡Buenas vibras!',
+  en:'I love the art of teaching and sharing the practice, the connections, and the chance to travel and meet people. An Aries in motion, a man of action: more doing, less talking. I enjoy good conversations, simple moments and mate (you know where I’m from).\n\nIn my classes you’ll find a bit of everything, but my speciality is icarians, whips and whipops, technique, safety and, above all, making sure you leave with a smile, enjoying the learning process.\n\nI have been teaching since 2019, trained at FLAY (Latin American Acroyoga Training) and Partner Acrobatics (Argentina), and today I am part of the FLAY team. And since you have to do a bit of everything, I also co-create and take part in festivals and events in Argentina, Uruguay, Chile and Europe.\n\nSee you somewhere in the world. Good vibes!'};
+var BIO_CACHITA = {es:'Nace en Venado Tuerto, Santa Fe (Argentina), en 1994. Artista de circo multidisciplinario, descubre el circo de forma autodidacta con malabares, monociclo y acrobacias, jugando con sus amigos en parques y plazas.\n\nEstudia en la Escuela Municipal de Artes Urbanas de Rosario, donde hace una formación de Teatro Callejero (2013–2015) y otra de Circo Integral (2014–2016). Ahí descubre el mano a mano y los portes acrobáticos, que se convierten en su gran pasión.\n\nEn 2018 se va a Francia para especializarse como volante (flyer) en el Centre Régional des Arts du Cirque de Lomme. Hoy vive en Francia y trabaja con compañías como Théâtre d’un Jour, Théâtre de Chaillot y Compagnie XY, entre otras.\n\nAdemás de disfrutar mucho de la escena, siempre le dio un gran valor a la pedagogía. Ama el trabajo colectivo, el intercambio y el compartir, y ve el circo como una gran herramienta para desarrollar y conectar las relaciones humanas.',
+  en:'Born in Venado Tuerto, Santa Fe (Argentina), in 1994. A multidisciplinary circus artist, he discovered circus on his own through juggling, unicycle and acrobatics, playing with friends in parks and squares.\n\nHe studied at the Municipal School of Urban Arts in Rosario, training in Street Theatre (2013–2015) and Integral Circus (2014–2016). There he discovered hand to hand and acrobatic lifts, which became his great passion.\n\nIn 2018 he moved to France to specialise as a flyer at the Centre Régional des Arts du Cirque in Lomme. He now lives in France and works with companies such as Théâtre d’un Jour, Théâtre de Chaillot and Compagnie XY, among others.\n\nBeyond enjoying the stage, he has always valued teaching. He loves collective work, exchange and sharing, and sees circus as a great tool for building and connecting human relationships.'};
+var BIO_VAL = {es:'Nacido bajo la luna llena, Val siempre sintió la necesidad de llenar su corazón de pasiones.\n\nSin contar las horas y con mucho trabajo, se especializó como portor en mano a mano, formándose en la escuela de la vida. Ha hecho reemplazos y ha participado en numerosas creaciones con compañías de circo como Cie Lapsus, Cie Baraka, Cie de Chaillot y Cie CEM, entre otras.\n\nHoy sigue persiguiendo su sueño por todo el mundo, bajo una buena estrella.',
+  en:'Born under a full moon, Val has always felt the need to fill his heart with passions.\n\nWithout counting the hours, and through a lot of hard work, he specialised as a base in hand to hand, trained in the school of life. He has stepped in as a replacement and taken part in many creations with circus companies such as Cie Lapsus, Cie Baraka, Cie de Chaillot and Cie CEM, among others.\n\nToday he keeps chasing his dream around the world, under a lucky star.'};
+var BIO_LIQUEN = {en:'Pauli and Nacho have been living a nomadic life for the past 4 years, travelling the world, connecting with communities and sharing what they love.\n\nTheir work is rooted in clarity, smooth execution and finding an “effortless range” beyond simply landing tricks. They are especially drawn to combining whipops and icarians, and lately they have been diving into the world of standing acro.\n\nFor them, acro is more than a physical discipline: it’s a way of connecting, communicating and growing alongside incredible humans.',
+  es:'Pauli y Nacho llevan 4 años viviendo una vida nómada: viajan por el mundo, conectan con comunidades y comparten lo que aman.\n\nSu trabajo se basa en la claridad, la ejecución fluida y en encontrar un “rango sin esfuerzo” que va más allá de simplemente aterrizar trucos. Les atrae especialmente combinar whipops e icarios, y últimamente se están sumergiendo en el mundo del standing acro.\n\nPara ellos, el acro es más que una disciplina física: es una forma de conectar, comunicarse y crecer junto a personas increíbles.'};
+// Cada equipo: people = [nombre, código de país para la bandera]; bios = una por persona (o una sola para el dúo).
+// hidden:true = cargado pero oculto en la web hasta que se confirme.
 var TEAM = [
-  {name:'Val', from:{en:'France', es:'Francia'}, role:{en:'Base · hand to hand', es:'Portor · mano a mano'}, photo:'', gallery:[],
-   bio:{es:'Nacido bajo la luna llena, Val siempre sintió la necesidad de llenar su corazón de pasiones.\n\nSin contar las horas y con mucho trabajo, se especializó como portor en mano a mano, formándose en la escuela de la vida. Ha hecho reemplazos y ha participado en numerosas creaciones con compañías de circo como Cie Lapsus, Cie Baraka, Cie de Chaillot y Cie CEM, entre otras.\n\nHoy sigue persiguiendo su sueño por todo el mundo, bajo una buena estrella.',
-        en:'Born under a full moon, Val has always felt the need to fill his heart with passions.\n\nWithout counting the hours, and through a lot of hard work, he specialised as a base in hand to hand, trained in the school of life. He has stepped in as a replacement and taken part in many creations with circus companies such as Cie Lapsus, Cie Baraka, Cie de Chaillot and Cie CEM, among others.\n\nToday he keeps chasing his dream around the world, under a lucky star.'}},
-  {name:'Lisandro “Cachita”', from:{en:'Argentina', es:'Argentina'}, role:{en:'Flyer · hand to hand', es:'Volante · mano a mano'}, photo:'', gallery:[],
-   bio:{es:'Nace en Venado Tuerto, Santa Fe (Argentina), en 1994. Artista de circo multidisciplinario, descubre el circo de forma autodidacta con malabares, monociclo y acrobacias, jugando con sus amigos en parques y plazas.\n\nEstudia en la Escuela Municipal de Artes Urbanas de Rosario, donde hace una formación de Teatro Callejero (2013–2015) y otra de Circo Integral (2014–2016). Ahí descubre el mano a mano y los portes acrobáticos, que se convierten en su gran pasión.\n\nEn 2018 se va a Francia para especializarse como volante (flyer) en el Centre Régional des Arts du Cirque de Lomme. Hoy vive en Francia y trabaja con compañías como Théâtre d’un Jour, Théâtre de Chaillot y Compagnie XY, entre otras.\n\nAdemás de disfrutar mucho de la escena, siempre le dio un gran valor a la pedagogía. Ama el trabajo colectivo, el intercambio y el compartir, y ve el circo como una gran herramienta para desarrollar y conectar las relaciones humanas.',
-        en:'Born in Venado Tuerto, Santa Fe (Argentina), in 1994. A multidisciplinary circus artist, he discovered circus on his own through juggling, unicycle and acrobatics, playing with friends in parks and squares.\n\nHe studied at the Municipal School of Urban Arts in Rosario, training in Street Theatre (2013–2015) and Integral Circus (2014–2016). There he discovered hand to hand and acrobatic lifts, which became his great passion.\n\nIn 2018 he moved to France to specialise as a flyer at the Centre Régional des Arts du Cirque in Lomme. He now lives in France and works with companies such as Théâtre d’un Jour, Théâtre de Chaillot and Compagnie XY, among others.\n\nBeyond enjoying the stage, he has always valued teaching. He loves collective work, exchange and sharing, and sees circus as a great tool for building and connecting human relationships.'}},
-  {name:'Rober', from:{en:'Argentina', es:'Argentina'}, role:{en:'Icarians, whips & whipops · Acro Solar', es:'Icarios, whips y whipops · Acro Solar'}, photo:'', gallery:[],
-   bio:{es:'Disfruto del arte de enseñar y compartir la práctica, los vínculos y la posibilidad de viajar y conocer gente. Ariano en movimiento, hombre de acción: más hacer y menos decir. Me gusta compartir charlas, momentos simples y el mate (ya sabes de dónde soy).\n\nEn mis clases puede haber de todo, pero mi especialidad son los icarios, los whips y whipops, la técnica, el cuidado y, sobre todo, que te lleves una sonrisa disfrutando del proceso de aprendizaje.\n\nSoy profesor desde 2019, formado en las escuelas FLAY (Formación Latinoamericana de Acroyoga) y Partner Acrobatics (Argentina), y hoy formo parte del equipo de FLAY. Y como hay que hacer un poco de todo, también co-creo y participo en festivales y eventos en Argentina, Uruguay, Chile y Europa.\n\nNos vemos en alguna parte del mundo. ¡Buenas vibras!',
-        en:'I love the art of teaching and sharing the practice, the connections, and the chance to travel and meet people. An Aries in motion, a man of action: more doing, less talking. I enjoy good conversations, simple moments and mate (you know where I’m from).\n\nIn my classes you’ll find a bit of everything, but my speciality is icarians, whips and whipops, technique, safety and, above all, making sure you leave with a smile, enjoying the learning process.\n\nI have been teaching since 2019, trained at FLAY (Latin American Acroyoga Training) and Partner Acrobatics (Argentina), and today I am part of the FLAY team. And since you have to do a bit of everything, I also co-create and take part in festivals and events in Argentina, Uruguay, Chile and Europe.\n\nSee you somewhere in the world. Good vibes!'}},
-  {name:'Conitrini', from:'', role:{en:'Acroyoga · icarians · dance lifts', es:'Acroyoga · icarios · dance lifts'}, photo:'', gallery:[],
-   bio:{en:'Conitrini embodies the spirit of an adventurous nomad, travelling the globe to master and share the intricacies of acroyoga.\n\nHer world is a perpetual playground, where she explores acrobatics, icarians, dance lifts, gymnastics, theatre, dance and every facet of movement and artistic exploration ✨\n\nTo her, acroyoga is the art of creating connections that go beyond the physical: a silent dialogue that unites souls through play and shared trust.',
-        es:'Conitrini encarna el espíritu de una nómada aventurera que recorre el mundo para profundizar y compartir los secretos del acroyoga.\n\nSu mundo es un patio de juegos permanente, donde explora la acrobacia, los icarios, los dance lifts, la gimnasia, el teatro, la danza y todas las facetas del movimiento y la exploración artística ✨\n\nPara ella, el acroyoga es el arte de crear conexiones que van más allá de lo físico: un diálogo silencioso que une almas a través del juego y la confianza compartida.'}},
-  {name:'Paula y Nacho', from:'', role:{en:'Duo Liquen', es:'Dúo Liquen'}, photo:'', bio:BIO, gallery:SAMPLE},
-  {name:'Marco y Jochu', from:'', role:{en:'Duo', es:'Dúo'}, photo:'', bio:BIO, gallery:SAMPLE},
-  {name:'Andrea y Jen', from:'', role:{en:'Duo', es:'Dúo'}, photo:'', bio:BIO, gallery:SAMPLE},
-  {name:'Filippo', from:'', role:{en:'Teacher', es:'Profe'}, photo:'', bio:BIO, gallery:SAMPLE},
-  {name:'Nat', from:'', role:{en:'Teacher', es:'Profe'}, photo:'', bio:BIO, gallery:SAMPLE}
+  {people:[['Coni','cl'],['Rober','ar']], role:{en:'Organisers · Acronest', es:'Organizadores · Acronest'}, photo:P('cr1'),
+   gallery:[P('cr2'),P('cr3'),P('cr4'),P('cr5'),P('cr6')], bios:[{name:'Conitrini', bio:BIO_CONI},{name:'Rober', bio:BIO_ROBER}]},
+  {people:[['Nacho','cl'],['Pauli','cl']], role:{en:'Duo Liquen', es:'Dúo Liquen'}, photo:P('dl1'),
+   gallery:[P('dl2'),P('dl3'),P('dl4'),P('dl5')], bios:[{bio:BIO_LIQUEN}]},
+  {people:[['Cachita','ar'],['Val','fr']], role:{en:'Hand to hand', es:'Mano a mano'}, photo:P('cv1'),
+   gallery:[P('cv2'),P('cv3'),P('cv4')], bios:[{name:'Lisandro “Cachita”', bio:BIO_CACHITA},{name:'Val', bio:BIO_VAL}]},
+  {people:[['Marco','es'],['Jochu','ar']], role:{en:'Duo', es:'Dúo'}, photo:P('mj1'),
+   gallery:[P('mj2'),P('mj3'),P('mj4')], bios:[{bio:BIO}]},
+  {people:[['Andrea','it'],['Jen','it']], role:{en:'Duo', es:'Dúo'}, photo:'', gallery:[], bios:[{bio:BIO}], hidden:true},
+  {people:[['Filippo','it']], role:{en:'Teacher', es:'Profe'}, photo:'', gallery:[], bios:[{bio:BIO}], hidden:true},
+  {people:[['Nat','es']], role:{en:'Teacher', es:'Profe'}, photo:'', gallery:[], bios:[{bio:BIO}], hidden:true}
 ];
+TEAM.forEach(function(p){ p.name = p.people.map(function(x){ return x[0]; }).join(' & '); });
 // Cronograma: un día por fila; cada actividad = [hora, {en,es} título, {en,es} detalle, tipo: move | food | night | ''].
 var T = function(en, es){ return {en:en, es:es}; };
 var REST = [
@@ -758,8 +769,8 @@ var EXP = [
          es:'Cada día encontrarás talleres de AcroYoga, Icarios, Whips, Equilibrios de manos, AcroDúo y mucho más, pensados para distintos niveles. Elige las clases que más te interesen y diseña tu propio recorrido: explora nuevas disciplinas, fortalece tus bases y anímate a nuevos desafíos. La idea es que cada uno encuentre su camino, comparta y disfrute del vuelo a su manera.'},
    gallery:['img/workshops/w01.jpg','img/workshops/w02.jpg','img/workshops/w03.jpg','img/workshops/w04.jpg','img/workshops/w05.jpg','img/workshops/w06.jpg','img/workshops/w07.jpg','img/workshops/w08.jpg','img/workshops/w09.jpg','img/workshops/w10.jpg','img/workshops/w11.jpg','img/workshops/w12.jpg','img/workshops/w13.jpg','img/workshops/w14.jpg','img/workshops/w15.jpg','img/workshops/w16.jpg','img/workshops/w17.jpg','img/workshops/w18.jpg','img/workshops/w19.jpg','img/workshops/w20.jpg','img/workshops/w21.jpg','img/workshops/w22.jpg','img/workshops/w23.jpg','img/workshops/w24.jpg','img/workshops/w25.jpg','img/workshops/w26.jpg','img/workshops/w27.jpg','img/workshops/w28.jpg','img/workshops/w29.jpg','img/workshops/w30.jpg','img/workshops/w31.jpg','img/workshops/w32.jpg','img/workshops/w33.jpg','img/workshops/w34.jpg','img/workshops/w35.jpg','img/workshops/w36.jpg','img/workshops/w37.jpg','img/workshops/w38.jpg','img/lugar/l09.jpg']},
   {title:{en:'Jams, shows & more', es:'Jam, shows y más'},
-   text:{en:'When the classes end, another part of the festival begins: open jams to practise with everyone, shows by teachers and participants under the stars, music, massage and time to rest and meet people.',
-         es:'Cuando terminan las clases empieza otra parte del festival: jams abiertas para practicar con todos, shows de profes y participantes bajo las estrellas, música, masajes y tiempo para descansar y conocer gente.'},
+   text:{en:'When the classes end, another part of the festival begins: open jams to practise with everyone, shows, music nights, massage and time to rest and enjoy with friends.',
+         es:'Cuando terminan las clases empieza otra parte del festival: jams abiertas para practicar con todos, shows, noches musicales, masajes y tiempo para descansar y disfrutar con amigos.'},
    gallery:['img/act/a14.jpg','img/act/a15.jpg','img/act/a16.jpg','img/act/a17.jpg','img/act/a18.jpg','img/act/a19.jpg','img/act/a20.jpg','img/act/a21.jpg','img/act/a13.jpg','img/act/a07.jpg','img/act/a08.jpg','img/act/a03.jpg','img/act/a09.jpg','img/act/a02.jpg','img/act/a04.jpg','img/act/a12.jpg','img/act/a11.jpg','img/act/a06.jpg','img/act/a10.jpg','img/act/a01.jpg','img/act/a05.jpg']},
   {title:{en:'A unique place', es:'Un lugar único'},
    text:{en:'Cortijo Casería del Mercado is a beautiful organic farm and retreat centre in the heart of the Alpujarra mountains, in southern Spain. Surrounded by stunning nature, it offers cosy traditional-style apartments, comfortable rooms and shared spaces. It has two indoor yoga studios, an outdoor training space and a natural mineral-water swimming pool. A magical place to rest, connect with nature and share through movement.',
@@ -807,13 +818,14 @@ document.getElementById('info').addEventListener('click', function(e){
   var b = e.target.closest('.i-gal button'); if (!b) return; openLb(curInfo.gal, +b.dataset.k);
 });
 
-function fromOf(p, l){ return p.from && typeof p.from === 'object' ? p.from[l] : (p.from || ''); }
+function flagged(p){ return p.people.map(function(x){ return '<span class="pp">' + esc(x[0]) + '<img class="flag" src="img/flags/' + x[1] + '.png" alt="' + x[1].toUpperCase() + '" width="20" height="15"></span>'; }).join('<span class="amp"> & </span>'); }
 function picHtml(p){ return p.photo ? '<img src="' + esc(p.photo) + '" alt="' + esc(p.name) + '" loading="lazy">' : silhouette; }
 function renderTeam(){
   var l = L(), more = l === 'es' ? 'Ver bio y fotos →' : 'Bio & photos →';
   document.getElementById('team').innerHTML = TEAM.map(function(p, i){
+    if (p.hidden) return '';
     return '<button type="button" class="tm" data-i="' + i + '"><div class="pic">' + picHtml(p) + '</div>'
-      + '<h3>' + esc(p.name) + '</h3><p class="role">' + esc(p.role[l]) + '</p><p class="from">' + esc(fromOf(p, l)) + '</p><span class="more">' + more + '</span></button>';
+      + '<h3>' + flagged(p) + '</h3><p class="role">' + esc(p.role[l]) + '</p><span class="more">' + more + '</span></button>';
   }).join('');
 }
 var curProf = -1;
@@ -821,9 +833,13 @@ function renderProf(){
   if (curProf < 0) return;
   var p = TEAM[curProf], l = L();
   var gal = (p.gallery || []).map(function(src){ return '<button type="button" style="background-image:url(\'' + esc(src) + '\')" aria-label="Photo"></button>'; }).join('');
+  var bios = (p.bios || []).map(function(b){
+    return (b.name && p.bios.length > 1 ? '<h4 class="bio-name">' + esc(b.name) + '</h4>' : '')
+      + String(b.bio[l] || '').split(/\n\n/).map(function(t){ return '<p class="bio">' + esc(t) + '</p>'; }).join('');
+  }).join('');
   document.getElementById('prof').innerHTML = '<div class="p-grid"><div class="pic">' + picHtml(p) + '</div><div>'
-    + '<p class="role">' + esc(p.role[l]) + '</p><h2 id="p-name">' + esc(p.name) + '</h2><p class="from">' + esc(fromOf(p, l)) + '</p>'
-    + (p.bio ? String(p.bio[l] || '').split(/\n\n/).map(function(t){ return '<p class="bio">' + esc(t) + '</p>'; }).join('') : '')
+    + '<p class="role">' + esc(p.role[l]) + '</p><h2 id="p-name">' + flagged(p) + '</h2>'
+    + bios
     + (gal ? '<p class="p-gal-t">' + (l === 'es' ? 'Fotos' : 'Photos') + '</p><div class="p-gal">' + gal + '</div>' : '')
     + '</div></div>';
 }
