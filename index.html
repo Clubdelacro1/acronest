@@ -221,6 +221,7 @@
   .nest:hover{border-color:var(--peach);transform:translateY(-4px)}
   .nest h3{font-weight:800;font-stretch:115%;text-transform:uppercase;font-size:1.02rem;line-height:1.1}
   .nest p{color:var(--muted);font-size:.86rem;flex:1}
+  .nest .left{align-self:flex-start;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#000;background:var(--peach);border-radius:999px;padding:5px 10px;margin-top:-2px}
   .nest .price{font-family:"Instrument Serif",serif;font-size:1.4rem;color:var(--peach);border-top:1px solid var(--line);padding-top:12px}
   .nest .price b{font-weight:400;font-size:2.4rem;line-height:1}
   .nest .price small{display:block;font-family:Archivo,sans-serif;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
@@ -518,8 +519,8 @@
       <a class="nest" href="inscripcion.html?nest=Outdoor%20nest" data-solo="400"><h3 data-t="n1.t">Outdoor Nest</h3><p data-t="n1.p">Camping in your tent or campervan. Shared toilets and showers.</p><div class="price">€<b>400</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
       <a class="nest" href="inscripcion.html?nest=8-person%20nest" data-solo="440"><h3 data-t="n2.t">8-Person Nest</h3><p data-t="n2.p">Shared dorm for 8. Shared toilets and showers.</p><div class="price">€<b>440</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
       <a class="nest" href="inscripcion.html?nest=4-person%20nest" data-solo="460"><h3 data-t="n3.t">4-Person Nest</h3><p data-t="n3.p">Shared dorm for 4. Shared toilets and showers.</p><div class="price">€<b>460</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
-      <a class="nest" href="inscripcion.html?nest=2-person%20nest" data-solo="480"><h3 data-t="n4.t">2-Person Nest</h3><p data-t="n4.p">Shared room for 2. Shared toilets and showers.</p><div class="price">€<b>480</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
-      <a class="nest love" href="inscripcion.html?nest=Love%20nest" data-solo="500"><h3>Love Nest</h3><p data-t="n5.p">Private room for 2 with private bathroom.</p><div class="price">€<b>500</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
+      <a class="nest" href="inscripcion.html?nest=2-person%20nest" data-solo="480"><h3 data-t="n4.t">2-Person Nest</h3><p data-t="n4.p">Room for 2, couples only. Shared toilets and showers.</p><span class="left" data-t="n4.left">Only 3 available</span><div class="price">€<b>480</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
+      <a class="nest love" href="inscripcion.html?nest=Love%20nest" data-solo="500"><h3>Love Nest</h3><p data-t="n5.p">Private room for 2 with private bathroom.</p><span class="left" data-t="n5.left">Only 2 available</span><div class="price">€<b>500</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
     </div>
     <a href="inscripcion.html" class="btn fill reveal" id="buy"><span data-t="tk.cta">Register now</span><span class="arr">→</span></a>
     <p class="deposit reveal" data-t="tk.dep">A €100 deposit by bank transfer secures your place. The rest in cash on arrival or in 3 installments.</p>
@@ -625,8 +626,8 @@ var ES = {
   "n1.t":"Nido exterior","n1.p":"Acampada en tu tienda o camper. Baños y duchas compartidos.",
   "n2.t":"Nido de 8","n2.p":"Habitación compartida para 8. Baños y duchas compartidos.",
   "n3.t":"Nido de 4","n3.p":"Habitación compartida para 4. Baños y duchas compartidos.",
-  "n4.t":"Nido de 2","n4.p":"Habitación compartida para 2. Baños y duchas compartidos.",
-  "n5.p":"Habitación privada para 2 con baño privado.",
+  "n4.t":"Nido de 2","n4.p":"Habitación para 2, solo para parejas. Baños y duchas compartidos.","n4.left":"Solo 3 disponibles",
+  "n5.p":"Habitación privada para 2 con baño privado.","n5.left":"Solo 2 disponibles",
   "tk.cta":"Inscríbete","tk.spots":"Plazas limitadas",
   "tk.dep":"Una seña de 100 € por transferencia bancaria reserva tu plaza. El resto, en efectivo al llegar o en 3 cuotas.",
   "faq.title":"Bueno<br><span class=\"it grad\">saber</span>",

@@ -115,6 +115,7 @@
   .nest input:focus-visible + .box{outline:2px solid var(--peach);outline-offset:2px}
   .nest b{font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:.92rem}
   .nest p{color:var(--muted);font-size:.82rem;flex:1}
+  .nest .left{align-self:flex-start;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#000;background:var(--peach);border-radius:999px;padding:5px 10px;margin-top:-2px}
   .nest .pr{font-family:"Instrument Serif",serif;font-size:1.7rem;color:var(--peach);line-height:1}
   .nest .pr small{font-family:Archivo,sans-serif;font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-left:6px}
 
@@ -206,8 +207,8 @@
             <label class="nest"><input type="radio" name="nest" value="Outdoor nest" data-solo="400" data-duo="760" data-dorm="0"><span class="box"><b data-t="n1">Outdoor Nest</b><p data-t="n1.p">Camping in your tent or campervan. Shared toilets and showers.</p><span class="pr">€<span class="v">400</span><small class="u">per person</small></span></span></label>
             <label class="nest"><input type="radio" name="nest" value="8-person nest" data-solo="440" data-duo="840" data-dorm="1"><span class="box"><b data-t="n2">8-Person Nest</b><p data-t="n2.p">Shared dorm for 8. Shared toilets and showers.</p><span class="pr">€<span class="v">440</span><small class="u">per person</small></span></span></label>
             <label class="nest"><input type="radio" name="nest" value="4-person nest" data-solo="460" data-duo="880" data-dorm="1"><span class="box"><b data-t="n3">4-Person Nest</b><p data-t="n3.p">Shared dorm for 4. Shared toilets and showers.</p><span class="pr">€<span class="v">460</span><small class="u">per person</small></span></span></label>
-            <label class="nest"><input type="radio" name="nest" value="2-person nest" data-solo="480" data-duo="920" data-dorm="1"><span class="box"><b data-t="n4">2-Person Nest</b><p data-t="n4.p">Shared room for 2. Shared toilets and showers.</p><span class="pr">€<span class="v">480</span><small class="u">per person</small></span></span></label>
-            <label class="nest"><input type="radio" name="nest" value="Love nest" data-solo="500" data-duo="960" data-dorm="0"><span class="box"><b>Love Nest</b><p data-t="n5.p">Private room for 2 with private bathroom.</p><span class="pr">€<span class="v">500</span><small class="u">per person</small></span></span></label>
+            <label class="nest"><input type="radio" name="nest" value="2-person nest" data-solo="480" data-duo="920" data-dorm="1"><span class="box"><b data-t="n4">2-Person Nest</b><p data-t="n4.p">Room for 2, couples only. Shared toilets and showers.</p><span class="left" data-t="n4.left">Only 3 available</span><span class="pr">€<span class="v">480</span><small class="u">per person</small></span></span></label>
+            <label class="nest"><input type="radio" name="nest" value="Love nest" data-solo="500" data-duo="960" data-dorm="0"><span class="box"><b>Love Nest</b><p data-t="n5.p">Private room for 2 with private bathroom.</p><span class="left" data-t="n5.left">Only 2 available</span><span class="pr">€<span class="v">500</span><small class="u">per person</small></span></span></label>
           </div>
           <p class="err" data-t="e.pick">Please choose an option.</p>
         </div>
@@ -413,8 +414,8 @@ var ES = {
   "n1":"Nido exterior","n1.p":"Acampada en tu tienda o camper. Baños y duchas compartidos.",
   "n2":"Nido de 8","n2.p":"Habitación compartida para 8. Baños y duchas compartidos.",
   "n3":"Nido de 4","n3.p":"Habitación compartida para 4. Baños y duchas compartidos.",
-  "n4":"Nido de 2","n4.p":"Habitación compartida para 2. Baños y duchas compartidos.",
-  "n5.p":"Habitación privada para 2 con baño privado.",
+  "n4":"Nido de 2","n4.p":"Habitación para 2, solo para parejas. Baños y duchas compartidos.","n4.left":"Solo 3 disponibles",
+  "n5.p":"Habitación privada para 2 con baño privado.","n5.left":"Solo 2 disponibles",
   "q.partner":"Nombre de tu pareja de dúo","q.bed":"En la habitación compartida, ¿qué prefieres?","b1":"Cama individual","b2":"Me da igual","b3":"Cama doble para compartir con alguien",
   "q.share":"¿Con quién compartes la cama doble?",
   "st2.no":"Paso 2 de 5","st2.t":"Cuéntanos <span class=\"it grad\">de ti</span>","st2.s":"Para estar en contacto antes del evento.",
