@@ -216,7 +216,7 @@
   .mode{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:34px;background:rgba(3,4,5,.5)}
   .mode button{background:none;border:0;color:var(--muted);font:inherit;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;padding:11px 20px;border-radius:999px;cursor:pointer;transition:.25s}
   .mode button.on{background:var(--grad);color:#07070d;font-weight:600}
-  .nests{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:46px;text-align:left}
+  .nests{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:46px;text-align:left}
   .nest{border:1px solid var(--line);border-radius:10px;padding:26px 22px;background:rgba(10,11,18,.72);backdrop-filter:blur(6px);display:flex;flex-direction:column;gap:10px;transition:border-color .3s,transform .3s}
   .nest:hover{border-color:var(--peach);transform:translateY(-4px)}
   .nest h3{font-weight:800;font-stretch:115%;text-transform:uppercase;font-size:1.02rem;line-height:1.1}
@@ -230,8 +230,9 @@
   .nest:hover .book,.nest:focus-visible .book{opacity:1}
   .nest:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
   .deposit{color:var(--muted);font-size:.9rem;margin-top:18px}
-  @media (max-width:1000px){.nests{grid-template-columns:repeat(2,1fr)}.nest.love{grid-column:span 2}}
-  @media (max-width:520px){.nests{grid-template-columns:1fr}.nest.love{grid-column:auto}}
+  @media (max-width:1000px){.nests{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.nests{grid-template-columns:1fr}}
+  .nest.soldout{opacity:.45;pointer-events:none}.nest.soldout .left{background:var(--line);color:var(--ink)}
   .spots{display:inline-flex;align-items:center;gap:10px;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;margin-top:30px;color:var(--muted)}
   .spots i{width:8px;height:8px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 var(--coral);animation:ping 2s infinite}
   @keyframes ping{70%{box-shadow:0 0 0 10px rgba(234,161,55,0)}100%{box-shadow:0 0 0 0 rgba(234,161,55,0)}}
@@ -517,10 +518,11 @@
     </div>
     <div class="nests reveal">
       <a class="nest" href="inscripcion.html?nest=Outdoor%20nest" data-solo="400"><h3 data-t="n1.t">Outdoor Nest</h3><p data-t="n1.p">Camping in your tent or campervan. Shared toilets and showers.</p><div class="price">€<b>400</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
-      <a class="nest" href="inscripcion.html?nest=8-person%20nest" data-solo="440"><h3 data-t="n2.t">8-Person Nest</h3><p data-t="n2.p">Shared dorm for 8. Shared toilets and showers.</p><div class="price">€<b>440</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
-      <a class="nest" href="inscripcion.html?nest=4-person%20nest" data-solo="460"><h3 data-t="n3.t">4-Person Nest</h3><p data-t="n3.p">Shared dorm for 4. Shared toilets and showers.</p><div class="price">€<b>460</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
-      <a class="nest" href="inscripcion.html?nest=2-person%20nest" data-solo="480"><h3 data-t="n4.t">2-Person Nest</h3><p data-t="n4.p">Room for 2, couples only. Shared toilets and showers.</p><span class="left" data-t="n4.left">Only 3 available</span><div class="price">€<b>480</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
-      <a class="nest love" href="inscripcion.html?nest=Love%20nest" data-solo="500"><h3>Love Nest</h3><p data-t="n5.p">Private room for 2 with private bathroom.</p><span class="left" data-t="n5.left">Only 2 available</span><div class="price">€<b>500</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
+      <a class="nest" data-code="8-person nest" href="inscripcion.html?nest=8-person%20nest" data-solo="440"><h3 data-t="n2.t">8-Person Nest</h3><p data-t="n2.p">Shared dorm for 8. Shared toilets and showers.</p><span class="left" hidden></span><div class="price">€<b>440</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
+      <a class="nest" data-code="4-person nest" href="inscripcion.html?nest=4-person%20nest" data-solo="460"><h3 data-t="n3.t">4-Person Nest</h3><p data-t="n3.p">Shared dorm for 4. Shared toilets and showers.</p><span class="left" hidden></span><div class="price">€<b>460</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
+      <a class="nest" data-code="2-person nest" href="inscripcion.html?nest=2-person%20nest" data-solo="480"><h3 data-t="n4.t">2-Person Nest · Couples</h3><p data-t="n4.p">Room for 2 with a double bed, couples only. Shared toilets and showers.</p><span class="left" hidden></span><div class="price">€<b>480</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
+      <a class="nest" data-code="2-person twin nest" href="inscripcion.html?nest=2-person%20twin%20nest" data-solo="480"><h3 data-t="n6.t">2-Person Nest · Twin</h3><p data-t="n6.p">Room for 2 with two single beds. Shared toilets and showers.</p><span class="left" hidden></span><div class="price">€<b>480</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
+      <a class="nest love" data-code="Love nest" href="inscripcion.html?nest=Love%20nest" data-solo="500"><h3>Love Nest</h3><p data-t="n5.p">Private room for 2 with a double bed and private bathroom.</p><span class="left" hidden></span><div class="price">€<b>500</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
     </div>
     <a href="inscripcion.html" class="btn fill reveal" id="buy"><span data-t="tk.cta">Register now</span><span class="arr">→</span></a>
     <p class="deposit reveal" data-t="tk.dep">A €100 deposit by bank transfer secures your place. The rest in cash on arrival or in 3 installments.</p>
@@ -626,8 +628,9 @@ var ES = {
   "n1.t":"Nido exterior","n1.p":"Acampada en tu tienda o camper. Baños y duchas compartidos.",
   "n2.t":"Nido de 8","n2.p":"Habitación compartida para 8. Baños y duchas compartidos.",
   "n3.t":"Nido de 4","n3.p":"Habitación compartida para 4. Baños y duchas compartidos.",
-  "n4.t":"Nido de 2","n4.p":"Habitación para 2, solo para parejas. Baños y duchas compartidos.","n4.left":"Solo 3 disponibles",
-  "n5.p":"Habitación privada para 2 con baño privado.","n5.left":"Solo 2 disponibles",
+  "n4.t":"Nido de 2 · parejas","n4.p":"Habitación para 2 con cama de matrimonio, solo para parejas. Baños y duchas compartidos.",
+  "n6.t":"Nido de 2 · dos camas","n6.p":"Habitación para 2 con dos camas individuales. Baños y duchas compartidos.",
+  "n5.p":"Habitación privada para 2 con cama de matrimonio y baño privado.",
   "tk.cta":"Inscríbete","tk.spots":"Plazas limitadas",
   "tk.dep":"Una seña de 100 € por transferencia bancaria reserva tu plaza. El resto, en efectivo al llegar o en 3 cuotas.",
   "faq.title":"Bueno<br><span class=\"it grad\">saber</span>",
@@ -675,6 +678,28 @@ document.querySelectorAll('.mode button').forEach(function(b){
 });
 document.querySelectorAll('.langs button').forEach(function(b){ b.addEventListener('click', renderPrices); });
 
+// ── Cupos: cuántos lugares quedan en cada nido (se cuentan solos desde la planilla de inscripciones) ──
+var STOCK_URL = 'https://script.google.com/macros/s/AKfycbwLyKn5WNf2My2HKGJzTMWqv3qb-18-fRrMUCCd4Y3X6uOSFXy88QXy_oO-PlpNa1bq/exec?action=stock';
+var PAIR = {'2-person nest':1, '2-person twin nest':1, 'Love nest':1}; // nidos que se venden por habitación de 2
+var stock = null;
+function stockText(code, left, es){
+  if (left <= 0) return es ? 'Agotado' : 'Sold out';
+  if (PAIR[code]){ var r = Math.ceil(left / 2); return es ? (r === 1 ? 'Queda 1 habitación' : 'Quedan ' + r + ' habitaciones') : (r === 1 ? '1 room left' : r + ' rooms left'); }
+  return es ? (left === 1 ? 'Queda 1 lugar' : 'Quedan ' + left + ' lugares') : (left === 1 ? '1 spot left' : left + ' spots left');
+}
+function renderStock(){
+  if (!stock) return;
+  var es = document.documentElement.lang === 'es';
+  document.querySelectorAll('.nest[data-code]').forEach(function(n){
+    var s = stock[n.dataset.code], b = n.querySelector('.left');
+    if (n.dataset.code === '4-person nest' && stock['4-person nest|single']) s = {left: stock['4-person nest|single'].left + stock['4-person nest|double'].left};
+    if (!s || !b) return;
+    b.textContent = stockText(n.dataset.code, s.left, es); b.hidden = false;
+    n.classList.toggle('soldout', s.left <= 0);
+  });
+}
+fetch(STOCK_URL).then(function(r){ return r.json(); }).then(function(r){ if (r && r.ok){ stock = r.stock; renderStock(); } }).catch(function(){});
+document.querySelectorAll('.langs button').forEach(function(b){ b.addEventListener('click', renderStock); });
 // ── Cuenta regresiva ──
 var start = new Date('2027-07-07T10:00:00+02:00');
 function tick(){

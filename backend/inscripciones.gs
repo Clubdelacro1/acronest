@@ -33,6 +33,11 @@ function doPost(e) {
     if (sheet.getRange(1, COLUMNS.length).getValue() !== COLUMNS[COLUMNS.length - 1][1]) {
       sheet.getRange(1, 1, 1, COLUMNS.length).setValues([COLUMNS.map(function (c) { return c[1]; })]).setFontWeight('bold');
     }
+    // Si el nido ya está agotado, no se guarda y la web avisa
+    var st = getStock(sheet.getParent())[stockKey(d)];
+    if (st && st.left < (d.ticket === 'Promo duo' ? 2 : 1)) {
+      return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'soldout' })).setMimeType(ContentService.MimeType.JSON);
+    }
     sheet.appendRow(COLUMNS.map(function (c) { return d[c[0]] == null ? '' : d[c[0]]; }));
 
     // Aviso a la organización
@@ -68,8 +73,8 @@ function welcomeEmail(d) {
   var es = d.language === 'es';
   var BANK = { holder: 'Joaquín Ricardo Castillo Hadler', iban: 'ES45 2100 0365 3202 0022 3160' };
   var ref = 'ACRONEST 2027 · ' + (d.name || '');
-  var NESTS_ES = { 'Outdoor nest': 'Nido exterior', '8-person nest': 'Nido de 8', '4-person nest': 'Nido de 4', '2-person nest': 'Nido de 2', 'Love nest': 'Love Nest' };
-  var NESTS_EN = { 'Outdoor nest': 'Outdoor Nest', '8-person nest': '8-Person Nest', '4-person nest': '4-Person Nest', '2-person nest': '2-Person Nest', 'Love nest': 'Love Nest' };
+  var NESTS_ES = { 'Outdoor nest': 'Nido exterior', '8-person nest': 'Nido de 8', '4-person nest': 'Nido de 4', '2-person nest': 'Nido de 2 · parejas', '2-person twin nest': 'Nido de 2 · dos camas', 'Love nest': 'Love Nest' };
+  var NESTS_EN = { 'Outdoor nest': 'Outdoor Nest', '8-person nest': '8-Person Nest', '4-person nest': '4-Person Nest', '2-person nest': '2-Person Nest · Couples', '2-person twin nest': '2-Person Nest · Twin', 'Love nest': 'Love Nest' };
   var nest = (es ? NESTS_ES : NESTS_EN)[d.nest] || d.nest || '';
   var price = Number(d.price) || 0;
   var rest = price > 100 ? price - 100 : 0;
@@ -179,4 +184,125 @@ function welcomeEmail(d) {
     + strip(T.next) + '\n\n' + T.bye + '\n' + strip(T.sign);
 
   return { subject: T.subject, text: text, html: html };
+}
+
+/* ───────────── Cupos ─────────────
+ * Pestaña "Habitaciones": la lista de habitaciones del Cortijo y a qué nido pertenece cada una.
+ *   Si cambia una habitación (se agrega, se quita o cambia de nido), se edita ahí y el contador se ajusta solo.
+ * Pestaña "Cupos": por cada nido, cuántos lugares hay, cuántos inscriptos y cuántos quedan.
+ *   Las filas con "PRUEBA" en el nombre no cuentan.
+ * La web pide los cupos con ?action=stock y no deja elegir un nido agotado.
+ */
+var NEST_ROWS = [ // [nombre en la planilla, código que manda la web]
+  ['Nido de 8', '8-person nest'], ['Nido de 4 · cama individual', '4-person nest|single'], ['Nido de 4 · cama de matrimonio', '4-person nest|double'],
+  ['Nido de 2 · parejas', '2-person nest'], ['Nido de 2 · dos camas', '2-person twin nest'], ['Love Nest', 'Love nest']
+];
+// El Nido de 4 se vende por tipo de cama: las de matrimonio siempre las ocupan dos personas que se conocen.
+// En la pestaña Habitaciones, "Individuales" y "Matrimonio" dicen cuántos lugares de cada tipo tiene cada habitación de 4.
+var ROOMS = [ // [zona, habitación, camas, baño, nido, lugares, lugares en camas individuales, lugares en cama de matrimonio]
+  ['Caballos', 'Compartida', '8 camas', 'Compartido', 'Nido de 8', 8, '', ''],
+  ['Caballos', 'Privada para 2', '1 cama de matrimonio', 'Privado', 'Love Nest', 2, '', ''],
+  ['Caballos', 'Privada para 2', '1 cama de matrimonio', 'Compartido', 'Nido de 2 · parejas', 2, '', ''],
+  ['Caballos', 'Privada para 2', '1 cama de matrimonio', 'Compartido', 'Nido de 2 · parejas', 2, '', ''],
+  ['Apart. abajo', 'Compartida', '1 cama de matrimonio + 2 individuales', 'Compartido', 'Nido de 4', 4, 2, 2],
+  ['Apart. abajo', 'Privada para 2', '1 cama de matrimonio', 'Privado', 'Love Nest', 2, '', ''],
+  ['Apart. arriba', 'Compartida', '1 cama de matrimonio + litera', 'Compartido', 'Nido de 4', 4, 2, 2],
+  ['Apart. arriba', 'Compartida', '1 cama de matrimonio + 2 individuales', 'Compartido', 'Nido de 4', 4, 2, 2],
+  ['Abuelos arriba', 'Compartida', '4 camas individuales', 'Compartido', 'Nido de 4', 4, 4, 0],
+  ['Abuelos arriba', 'Privada para 2', '1 cama de matrimonio', 'Compartido', 'Nido de 2 · parejas', 2, '', ''],
+  ['Abuelos abajo', 'Compartida', '1 cama de matrimonio + 2 individuales', 'Compartido', 'Nido de 4', 4, 2, 2],
+  ['Yoga', 'Privada para 2', '2 camas individuales', 'Compartido', 'Nido de 2 · dos camas', 2, '', ''],
+  ['Yoga', 'Privada para 2', '2 camas individuales', 'Compartido', 'Nido de 2 · dos camas', 2, '', ''],
+  ['Yoga', 'Privada para 2', '2 camas individuales', 'Compartido', 'Nido de 2 · dos camas', 2, '', ''],
+  ['Yoga', 'Privada para 2', '2 camas individuales', 'Compartido', 'Nido de 2 · dos camas', 2, '', ''],
+  ['Primos', 'Privada para 2', '2 camas individuales', 'Compartido', 'Nido de 2 · dos camas', 2, '', ''],
+  ['Primos', 'Privada para 2', '2 camas individuales', 'Compartido', 'Nido de 2 · dos camas', 2, '', ''],
+  ['Primos', 'Privada para 2', '1 cama de matrimonio', 'Privado', 'Love Nest', 2, '', '']
+];
+
+/** Código de cupo de una inscripción (el Nido de 4 se cuenta por tipo de cama). */
+function stockKey(d) {
+  if (d.nest === '4-person nest') return d.nest + (d.bed === 'Single bed' ? '|single' : '|double');
+  return d.nest;
+}
+
+function doGet(e) {
+  var out = { ok: false };
+  try {
+    if (e && e.parameter && e.parameter.action === 'stock') out = { ok: true, stock: getStock() };
+  } catch (err) { out = { ok: false, error: String(err) }; }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+/** Crea las pestañas Habitaciones y Cupos si todavía no existen. */
+function setupCupos(ss) {
+  ss = ss || SpreadsheetApp.openById(SHEET_ID);
+  var main = ss.getSheets()[0].getName().replace(/'/g, "''");
+  var ink = '#1b1530', peach = '#eaa137';
+  if (!ss.getSheetByName('Habitaciones')) {
+    var h = ss.insertSheet('Habitaciones');
+    var head = ['Zona', 'Habitación', 'Camas', 'Baño', 'Nido', 'Lugares', 'Individuales', 'Matrimonio', 'Asignada a'];
+    h.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground(ink).setFontColor('#ffffff');
+    h.getRange(2, 1, ROOMS.length, 8).setValues(ROOMS);
+    var tr = 2 + ROOMS.length;
+    h.getRange(tr, 1).setValue('Total');
+    h.getRange(tr, 6, 1, 3).setFormulas([['=SUM(F2:F' + (tr - 1) + ')', '=SUM(G2:G' + (tr - 1) + ')', '=SUM(H2:H' + (tr - 1) + ')']]);
+    h.getRange(tr, 1, 1, head.length).setFontWeight('bold').setBackground('#fbe9cf');
+    h.getRange(2, 5, ROOMS.length, 1).setDataValidation(SpreadsheetApp.newDataValidation()
+      .requireValueInList(['Nido de 8', 'Nido de 4', 'Nido de 2 · parejas', 'Nido de 2 · dos camas', 'Love Nest'], true).build());
+    h.setFrozenRows(1);
+    h.setColumnWidths(1, 5, 170); h.setColumnWidth(3, 260); h.setColumnWidths(6, 3, 95); h.setColumnWidth(9, 260);
+    h.getRange(1, 1, tr, head.length).setBorder(true, true, true, true, true, true, '#d9d4e8', SpreadsheetApp.BorderStyle.SOLID);
+  }
+  if (!ss.getSheetByName('Cupos')) {
+    var c = ss.insertSheet('Cupos');
+    var head2 = ['Nido', 'Código web', 'Habitaciones', 'Lugares', 'Inscriptos', 'Quedan'];
+    c.getRange(1, 1, 1, head2.length).setValues([head2]).setFontWeight('bold').setBackground(ink).setFontColor('#ffffff');
+    var H = "'" + main + "'!H:H", G = "'" + main + "'!G:G", B = "'" + main + "'!B:B", K = "'" + main + "'!K:K", OK = B + ',"<>*PRUEBA*"';
+    var rows = NEST_ROWS.map(function (r, i) {
+      var n = i + 2, rooms, cap, sold;
+      if (r[1] === '4-person nest|single') {
+        rooms = '=COUNTIFS(Habitaciones!E:E,"Nido de 4",Habitaciones!G:G,">0")';
+        cap = '=SUMIF(Habitaciones!E:E,"Nido de 4",Habitaciones!G:G)';
+        sold = '=COUNTIFS(' + H + ',"4-person nest",' + K + ',"Single bed",' + OK + ')';
+      } else if (r[1] === '4-person nest|double') {
+        rooms = '=COUNTIFS(Habitaciones!E:E,"Nido de 4",Habitaciones!H:H,">0")';
+        cap = '=SUMIF(Habitaciones!E:E,"Nido de 4",Habitaciones!H:H)';
+        sold = '=COUNTIFS(' + H + ',"4-person nest",' + K + ',"<>Single bed",' + OK + ')';
+      } else {
+        rooms = '=COUNTIF(Habitaciones!E:E,A' + n + ')';
+        cap = '=SUMIF(Habitaciones!E:E,A' + n + ',Habitaciones!F:F)';
+        sold = '=COUNTIFS(' + H + ',B' + n + ',' + OK + ')+COUNTIFS(' + H + ',B' + n + ',' + G + ',"Promo duo",' + OK + ')';
+      }
+      return [r[0], r[1], rooms, cap, sold, '=MAX(0,D' + n + '-E' + n + ')'];
+    });
+    c.getRange(2, 1, rows.length, 6).setValues(rows);
+    var t = 2 + rows.length;
+    c.getRange(t, 1, 1, 6).setValues([['Total', '', '=COUNTA(Habitaciones!A2:A)-1', '=SUM(D2:D' + (t - 1) + ')', '=SUM(E2:E' + (t - 1) + ')', '=SUM(F2:F' + (t - 1) + ')']])
+      .setFontWeight('bold').setBackground('#fbe9cf');
+    c.getRange(2, 6, rows.length, 1).setFontWeight('bold');
+    var q = c.getRange(2, 6, rows.length, 1);
+    c.setConditionalFormatRules([
+      SpreadsheetApp.newConditionalFormatRule().whenNumberEqualTo(0).setBackground('#f4c7c3').setFontColor('#a50e0e').setRanges([q]).build(),
+      SpreadsheetApp.newConditionalFormatRule().whenNumberBetween(1, 2).setBackground('#fce8b2').setRanges([q]).build(),
+      SpreadsheetApp.newConditionalFormatRule().whenNumberGreaterThan(2).setBackground('#d9ead3').setRanges([q]).build()
+    ]);
+    c.setFrozenRows(1);
+    c.setColumnWidth(1, 230); c.setColumnWidth(2, 170); c.setColumnWidths(3, 4, 110);
+    c.getRange(1, 1, t, 6).setBorder(true, true, true, true, true, true, '#d9d4e8', SpreadsheetApp.BorderStyle.SOLID);
+    c.getRange(t + 2, 1).setValue('Se actualiza solo con cada inscripción. Las filas con "PRUEBA" en el nombre no cuentan. Para cambiar lugares, edita la pestaña Habitaciones.')
+      .setFontColor('#777777').setFontStyle('italic');
+  }
+}
+
+/** Devuelve { código: { left, cap } } para cada nido con cupo. El Nido exterior no tiene límite. */
+function getStock(ss) {
+  ss = ss || SpreadsheetApp.openById(SHEET_ID);
+  setupCupos(ss);
+  SpreadsheetApp.flush();
+  var c = ss.getSheetByName('Cupos');
+  var v = c.getRange(2, 1, Math.max(1, c.getLastRow() - 1), 6).getValues();
+  var out = {};
+  v.forEach(function (r) { if (r[1]) out[String(r[1])] = { cap: Number(r[3]) || 0, left: Number(r[5]) || 0 }; });
+  return out;
 }

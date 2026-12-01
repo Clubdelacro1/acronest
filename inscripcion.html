@@ -95,6 +95,8 @@
   .opt input{position:absolute;opacity:0;pointer-events:none}
   .opt span{display:block;border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;transition:.2s;font-size:.95rem}
   .opts.col .opt span{border-radius:10px;padding:14px 18px}
+  .opt .bt{font-style:normal}.opt .bl{display:block;margin-top:4px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--peach)}.opt .bl:empty{display:none}
+  .opt input:disabled + span{opacity:.45;cursor:not-allowed}
   .opt span:hover{border-color:rgba(234,161,55,.6)}
   .opt input:checked + span{border-color:var(--peach);background:rgba(234,161,55,.12);color:var(--ink)}
   .opt input:focus-visible + span{outline:2px solid var(--peach);outline-offset:2px}
@@ -116,6 +118,7 @@
   .nest b{font-weight:800;font-stretch:112%;text-transform:uppercase;font-size:.92rem}
   .nest p{color:var(--muted);font-size:.82rem;flex:1}
   .nest .left{align-self:flex-start;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#000;background:var(--peach);border-radius:999px;padding:5px 10px;margin-top:-2px}
+  .nest input:disabled + .box{opacity:.45;cursor:not-allowed}.nest input:disabled + .box .left{background:var(--line);color:var(--ink)}
   .nest .pr{font-family:"Instrument Serif",serif;font-size:1.7rem;color:var(--peach);line-height:1}
   .nest .pr small{font-family:Archivo,sans-serif;font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-left:6px}
 
@@ -205,10 +208,11 @@
         <div class="q" data-req="nest">
           <div class="nests" id="nests">
             <label class="nest"><input type="radio" name="nest" value="Outdoor nest" data-solo="400" data-duo="760" data-dorm="0"><span class="box"><b data-t="n1">Outdoor Nest</b><p data-t="n1.p">Camping in your tent or campervan. Shared toilets and showers.</p><span class="pr">€<span class="v">400</span><small class="u">per person</small></span></span></label>
-            <label class="nest"><input type="radio" name="nest" value="8-person nest" data-solo="440" data-duo="840" data-dorm="1"><span class="box"><b data-t="n2">8-Person Nest</b><p data-t="n2.p">Shared dorm for 8. Shared toilets and showers.</p><span class="pr">€<span class="v">440</span><small class="u">per person</small></span></span></label>
-            <label class="nest"><input type="radio" name="nest" value="4-person nest" data-solo="460" data-duo="880" data-dorm="1"><span class="box"><b data-t="n3">4-Person Nest</b><p data-t="n3.p">Shared dorm for 4. Shared toilets and showers.</p><span class="pr">€<span class="v">460</span><small class="u">per person</small></span></span></label>
-            <label class="nest"><input type="radio" name="nest" value="2-person nest" data-solo="480" data-duo="920" data-dorm="1"><span class="box"><b data-t="n4">2-Person Nest</b><p data-t="n4.p">Room for 2, couples only. Shared toilets and showers.</p><span class="left" data-t="n4.left">Only 3 available</span><span class="pr">€<span class="v">480</span><small class="u">per person</small></span></span></label>
-            <label class="nest"><input type="radio" name="nest" value="Love nest" data-solo="500" data-duo="960" data-dorm="0"><span class="box"><b>Love Nest</b><p data-t="n5.p">Private room for 2 with private bathroom.</p><span class="left" data-t="n5.left">Only 2 available</span><span class="pr">€<span class="v">500</span><small class="u">per person</small></span></span></label>
+            <label class="nest"><input type="radio" name="nest" value="8-person nest" data-solo="440" data-duo="840" data-dorm="0"><span class="box"><b data-t="n2">8-Person Nest</b><p data-t="n2.p">Shared dorm for 8. Shared toilets and showers.</p><span class="left" hidden></span><span class="pr">€<span class="v">440</span><small class="u">per person</small></span></span></label>
+            <label class="nest"><input type="radio" name="nest" value="4-person nest" data-solo="460" data-duo="880" data-dorm="1"><span class="box"><b data-t="n3">4-Person Nest</b><p data-t="n3.p">Shared dorm for 4. Shared toilets and showers.</p><span class="left" hidden></span><span class="pr">€<span class="v">460</span><small class="u">per person</small></span></span></label>
+            <label class="nest"><input type="radio" name="nest" value="2-person nest" data-solo="480" data-duo="920" data-dorm="0" data-pair="1"><span class="box"><b data-t="n4">2-Person Nest · Couples</b><p data-t="n4.p">Room for 2 with a double bed, couples only. Shared toilets and showers.</p><span class="left" hidden></span><span class="pr">€<span class="v">480</span><small class="u">per person</small></span></span></label>
+            <label class="nest"><input type="radio" name="nest" value="2-person twin nest" data-solo="480" data-duo="920" data-dorm="0" data-pair="1"><span class="box"><b data-t="n6">2-Person Nest · Twin</b><p data-t="n6.p">Room for 2 with two single beds. Shared toilets and showers.</p><span class="left" hidden></span><span class="pr">€<span class="v">480</span><small class="u">per person</small></span></span></label>
+            <label class="nest"><input type="radio" name="nest" value="Love nest" data-solo="500" data-duo="960" data-dorm="0" data-pair="1"><span class="box"><b>Love Nest</b><p data-t="n5.p">Private room for 2 with a double bed and private bathroom.</p><span class="left" hidden></span><span class="pr">€<span class="v">500</span><small class="u">per person</small></span></span></label>
           </div>
           <p class="err" data-t="e.pick">Please choose an option.</p>
         </div>
@@ -219,18 +223,19 @@
           <p class="err" data-t="e.req">This field is required.</p>
         </div>
 
-        <div class="q cond" id="c-bed">
-          <span class="lbl" data-t="q.bed">In the dorm, what do you prefer?</span>
-          <div class="opts">
-            <label class="opt"><input type="radio" name="bed" value="Single bed"><span data-t="b1">Single bed</span></label>
-            <label class="opt"><input type="radio" name="bed" value="Don't care"><span data-t="b2">I don't mind</span></label>
-            <label class="opt"><input type="radio" name="bed" value="Double bed to share with a friend"><span data-t="b3">Double bed to share with a friend</span></label>
+        <div class="q cond" id="c-bed" data-req="bed">
+          <span class="lbl"><span data-t="q.bed">Which bed do you want in the 4-person nest?</span> <span class="req">*</span></span>
+          <div class="opts col">
+            <label class="opt"><input type="radio" name="bed" value="Single bed"><span><i class="bt" data-t="b1">Single bed</i> <small class="bl" data-b="single"></small></span></label>
+            <label class="opt"><input type="radio" name="bed" value="Double bed to share with a friend"><span><i class="bt" data-t="b3">Double bed to share with someone you know</i> <small class="bl" data-b="double"></small></span></label>
           </div>
+          <p class="err" data-t="e.pick">Please choose an option.</p>
         </div>
 
         <div class="q cond" id="c-share">
-          <label for="share" data-t="q.share">Who are you sharing the double bed with?</label>
+          <label for="share"><span data-t="q.share" id="l-share">Who are you sharing the double bed with?</span><span data-t="q.mate" id="l-mate" hidden>Who are you sharing the room with?</span> <span class="req" id="r-share" hidden>*</span></label>
           <input type="text" id="share" name="share" autocomplete="off">
+          <p class="err" data-t="e.req">This field is required.</p>
         </div>
       </fieldset>
 
@@ -414,10 +419,11 @@ var ES = {
   "n1":"Nido exterior","n1.p":"Acampada en tu tienda o camper. Baños y duchas compartidos.",
   "n2":"Nido de 8","n2.p":"Habitación compartida para 8. Baños y duchas compartidos.",
   "n3":"Nido de 4","n3.p":"Habitación compartida para 4. Baños y duchas compartidos.",
-  "n4":"Nido de 2","n4.p":"Habitación para 2, solo para parejas. Baños y duchas compartidos.","n4.left":"Solo 3 disponibles",
-  "n5.p":"Habitación privada para 2 con baño privado.","n5.left":"Solo 2 disponibles",
-  "q.partner":"Nombre de tu pareja de dúo","q.bed":"En la habitación compartida, ¿qué prefieres?","b1":"Cama individual","b2":"Me da igual","b3":"Cama doble para compartir con alguien",
-  "q.share":"¿Con quién compartes la cama doble?",
+  "n4":"Nido de 2 · parejas","n4.p":"Habitación para 2 con cama de matrimonio, solo para parejas. Baños y duchas compartidos.",
+  "n6":"Nido de 2 · dos camas","n6.p":"Habitación para 2 con dos camas individuales. Baños y duchas compartidos.",
+  "n5.p":"Habitación privada para 2 con cama de matrimonio y baño privado.",
+  "q.partner":"Nombre de tu pareja de dúo","q.bed":"¿Qué cama quieres en el Nido de 4?","b1":"Cama individual","b3":"Cama de matrimonio para compartir con alguien que conozcas",
+  "q.share":"¿Con quién compartes la cama de matrimonio?","q.mate":"¿Con quién compartes la habitación?","soldout":"Ese nido se acaba de agotar. Elige otro, por favor.",
   "st2.no":"Paso 2 de 5","st2.t":"Cuéntanos <span class=\"it grad\">de ti</span>","st2.s":"Para estar en contacto antes del evento.",
   "q.name":"Nombre y apellido","q.email":"Correo electrónico","q.wa":"Número de WhatsApp","q.wa.h":"Con código de país, ej. +34 600 000 000","opt":"Opcional","q.from":"¿De dónde eres?",
   "st3.no":"Paso 3 de 5","st3.t":"Tu <span class=\"it grad\">práctica</span>","st3.s":"Cuanto más nos cuentes, mejor podemos armar el programa para ti.",
@@ -457,7 +463,7 @@ function setLang(l){
   document.title = l === 'es' ? 'Inscripción · Acronest 2027' : 'Register · Acronest 2027';
   document.querySelectorAll('.langs button').forEach(function(b){ b.classList.toggle('on', b.dataset.set === l); });
   try { localStorage.setItem('acronest-lang', l); } catch(e){}
-  updatePrices(); updateButtons();
+  updatePrices(); updateButtons(); if (typeof renderStock === 'function') renderStock();
 }
 
 var form = document.getElementById('form');
@@ -479,7 +485,13 @@ function updatePrices(){
   var dorm = n && n.dataset.dorm === '1';
   document.getElementById('c-partner').classList.toggle('show', duo);
   document.getElementById('c-bed').classList.toggle('show', !!dorm);
-  document.getElementById('c-share').classList.toggle('show', !!dorm && val('bed').indexOf('Double') === 0);
+  var pair = n && n.dataset.pair === '1';
+  document.getElementById('c-share').classList.toggle('show', pair || (!!dorm && val('bed').indexOf('Double') === 0));
+  document.getElementById('l-share').hidden = pair; document.getElementById('l-mate').hidden = !pair;
+  // En el Nido de 4, quien elige cama de matrimonio tiene que decir con quién la comparte
+  var mustShare = !!dorm && val('bed').indexOf('Double') === 0, cs = document.getElementById('c-share');
+  if (mustShare) cs.dataset.req = 'share'; else delete cs.dataset.req;
+  document.getElementById('r-share').hidden = !mustShare;
   document.getElementById('c-other').classList.toggle('show', val('payment') === 'Other');
 }
 // Borrador: guarda en este navegador lo que la persona va completando, para no perderlo si cierra la página
@@ -510,6 +522,42 @@ form.addEventListener('change', saveDraft);
 form.addEventListener('input', saveDraft);
 // Si viene desde un nido de la portada, lo dejamos elegido
 try { var pre = new URLSearchParams(location.search).get('nest'); if (pre) form.querySelectorAll('input[name=nest]').forEach(function(i){ if (i.value === pre) i.checked = true; }); } catch(e){}
+// Cupos: cuántos lugares quedan en cada nido. Los agotados no se pueden elegir.
+var stock = null;
+function stockText(n, left){
+  var es = lang === 'es';
+  if (left <= 0) return es ? 'Agotado' : 'Sold out';
+  if (n.dataset.pair === '1'){ var r = Math.ceil(left / 2); return es ? (r === 1 ? 'Queda 1 habitación' : 'Quedan ' + r + ' habitaciones') : (r === 1 ? '1 room left' : r + ' rooms left'); }
+  return es ? (left === 1 ? 'Queda 1 lugar' : 'Quedan ' + left + ' lugares') : (left === 1 ? '1 spot left' : left + ' spots left');
+}
+function renderStock(){
+  if (!stock) return;
+  // Nido de 4: se cuenta por tipo de cama (individual / matrimonio para compartir)
+  var s4 = stock['4-person nest|single'], d4 = stock['4-person nest|double'], es = lang === 'es';
+  if (s4 && d4){
+    stock['4-person nest'] = {left: s4.left + d4.left};
+    var bs = document.querySelector('.bl[data-b=single]'), bd = document.querySelector('.bl[data-b=double]');
+    bs.textContent = s4.left <= 0 ? (es ? 'Agotado' : 'Sold out') : (es ? (s4.left === 1 ? 'Queda 1' : 'Quedan ' + s4.left) : s4.left + ' left');
+    var beds = Math.ceil(d4.left / 2);
+    bd.textContent = d4.left <= 0 ? (es ? 'Agotado' : 'Sold out') : (es ? (beds === 1 ? 'Queda 1 cama' : 'Quedan ' + beds + ' camas') : (beds === 1 ? '1 bed left' : beds + ' beds left'));
+    [['Single bed', s4], ['Double bed to share with a friend', d4]].forEach(function(p){
+      var r = form.querySelector('input[name=bed][value="' + p[0] + '"]');
+      r.disabled = p[1].left <= 0; if (r.disabled && r.checked) r.checked = false;
+    });
+  }
+  document.querySelectorAll('#nests input').forEach(function(i){
+    var s = stock[i.value], b = i.nextElementSibling.querySelector('.left');
+    if (!s || !b) return;
+    b.textContent = stockText(i, s.left); b.hidden = false;
+    i.disabled = s.left <= 0;
+    if (i.disabled && i.checked){ i.checked = false; updatePrices(); }
+  });
+}
+function loadStock(){
+  if (!ENDPOINT) return;
+  fetch(ENDPOINT + '?action=stock').then(function(r){ return r.json(); }).then(function(r){ if (r && r.ok){ stock = r.stock; renderStock(); } }).catch(function(){});
+}
+loadStock();
 form.addEventListener('change', function(e){ updatePrices(); var q = e.target.closest('.q'); if (q) q.classList.remove('bad'); });
 form.addEventListener('input', function(e){ var q = e.target.closest('.q'); if (q) q.classList.remove('bad'); });
 
@@ -546,7 +594,7 @@ function collect(){
     edition: 'Acronest 2027', language: lang,
     name: val('name'), email: val('email'), whatsapp: val('whatsapp'), instagram: val('instagram'), from: val('from'),
     ticket: val('ticket'), nest: val('nest'), price: n ? Number(duo ? n.dataset.duo : n.dataset.solo) : '',
-    partner: duo ? val('partner') : '', bed: n && n.dataset.dorm === '1' ? val('bed') : '', share_with: val('share'),
+    partner: duo ? val('partner') : '', bed: n && n.dataset.dorm === '1' ? val('bed') : '', share_with: (n && n.dataset.pair === '1') || (n && n.dataset.dorm === '1' && val('bed').indexOf('Double') === 0) ? val('share') : '',
     disciplines: val('disciplines'), level: val('level'), role: val('role'), experience: val('experience'),
     diet: val('diet'), allergies: val('allergies'), travel: val('travel'), source: val('source'),
     payment: val('payment'), payment_other: val('payment') === 'Other' ? val('payother') : '', terms: val('terms') ? 'Accepted' : ''
@@ -565,9 +613,10 @@ function submit(){
   if (!ENDPOINT){ console.log('Modo prueba — inscripción:', data); setTimeout(done, 700); return; }
   fetch(ENDPOINT, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(safeForSheet(data)) })
     .then(function(r){ return r.json().catch(function(){ return {ok:true}; }); })
-    .then(function(r){ if (r && r.ok === false) throw new Error(r.error || 'error'); done(); })
-    .catch(function(){
-      next.disabled = false; document.getElementById('sending').classList.remove('on'); document.getElementById('fail').classList.add('on');
+    .then(function(r){ if (r && r.ok === false){ if (r.error === 'soldout'){ loadStock(); go(0); var q = document.querySelector('[data-req=nest]'); q.classList.add('bad'); q.querySelector('.err').textContent = t('soldout'); } throw new Error(r.error || 'error'); } done(); })
+    .catch(function(err){
+      var f = document.getElementById('fail'); f.textContent = err && err.message === 'soldout' ? t('soldout') : t('fail');
+      next.disabled = false; document.getElementById('sending').classList.remove('on'); f.classList.add('on');
     });
 }
 function showDone(d){
