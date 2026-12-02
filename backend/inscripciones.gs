@@ -76,6 +76,15 @@ function welcomeEmail(d) {
   var NESTS_ES = { 'Outdoor nest': 'Nido exterior', '8-person nest': 'Nido de 8', '4-person nest': 'Nido de 4', '2-person nest': 'Nido de 2 · parejas', '2-person twin nest': 'Nido de 2 · dos camas', 'Love nest': 'Love Nest' };
   var NESTS_EN = { 'Outdoor nest': 'Outdoor Nest', '8-person nest': '8-Person Nest', '4-person nest': '4-Person Nest', '2-person nest': '2-Person Nest · Couples', '2-person twin nest': '2-Person Nest · Twin', 'Love nest': 'Love Nest' };
   var nest = (es ? NESTS_ES : NESTS_EN)[d.nest] || d.nest || '';
+  // Cama elegida (Nido de 4) y con quién comparte; en habitaciones de 2 o cama de matrimonio, la otra persona también se inscribe
+  var double4 = d.nest === '4-person nest' && String(d.bed || '').indexOf('Double') === 0;
+  var bedTxt = d.nest === '4-person nest' ? (double4 ? (es ? 'Cama de matrimonio' : 'Double bed') : (es ? 'Cama individual' : 'Single bed')) : '';
+  var mate = String(d.share_with || '');
+  var pairNest = double4 || ['2-person nest', '2-person twin nest', 'Love nest'].indexOf(d.nest) > -1;
+  var REG = 'https://acronestfest.com/inscripcion.html';
+  var pairNote = !pairNest ? '' : es
+    ? 'Recuerda: cada persona hace su propia inscripción. Si ' + (mate ? '<b>' + String(mate).replace(/</g, '&lt;') + '</b>' : 'la persona con quien compartes') + ' todavía no se inscribió, pásale este link para que su lugar también quede reservado: <a href="' + REG + '" style="color:#c9791c">' + REG.replace('https://', '') + '</a>'
+    : 'Remember: each person registers separately. If ' + (mate ? '<b>' + String(mate).replace(/</g, '&lt;') + '</b>' : 'the person you are sharing with') + ' hasn\'t registered yet, send them this link so their place is reserved too: <a href="' + REG + '" style="color:#c9791c">' + REG.replace('https://', '') + '</a>';
   var price = Number(d.price) || 0;
   var rest = price > 100 ? price - 100 : 0;
   var pay = String(d.payment || '');
@@ -92,7 +101,7 @@ function welcomeEmail(d) {
     hi: 'Hola ' + esc(d.name) + ',',
     p1: '¡Qué alegría que vengas! Ya eres parte de <b>Acronest 2027</b>, nuestra 4ª edición: cinco días de acro, movimiento, naturaleza y comunidad en el Cortijo Casería del Mercado, en Las Alpujarras (Granada).',
     p2: 'Del <b>7 al 11 de julio de 2027</b> vamos a compartir talleres, jams, masajes, comida rica y noches bajo las estrellas. Lo estamos preparando con muchísimo cariño para que te sientas en casa desde el primer momento.',
-    summary: 'Tu inscripción', lNest: 'Nido', lPrice: 'Precio',
+    summary: 'Tu inscripción', lNest: 'Nido', lPrice: 'Precio', lBed: 'Cama', lMate: 'Compartes con',
     payTitle: 'Reserva tu plaza con la seña de 100 €',
     payText: 'Tu plaza queda confirmada cuando recibimos la seña. Las plazas son limitadas, así que te recomendamos hacer la transferencia en los próximos días.',
     lHolder: 'Titular', lAmount: 'Importe', lRef: 'Concepto',
@@ -109,7 +118,7 @@ function welcomeEmail(d) {
     hi: 'Hi ' + esc(d.name) + ',',
     p1: 'We are so happy you are coming! You are now part of <b>Acronest 2027</b>, our 4th edition: five days of acro, movement, nature and community at Cortijo Casería del Mercado, in Las Alpujarras (Granada, Spain).',
     p2: 'From <b>7 to 11 July 2027</b> we will share workshops, jams, massage, delicious food and nights under the stars. We are preparing it with lots of love so you feel at home from the very first moment.',
-    summary: 'Your registration', lNest: 'Nest', lPrice: 'Price',
+    summary: 'Your registration', lNest: 'Nest', lPrice: 'Price', lBed: 'Bed', lMate: 'Sharing with',
     payTitle: 'Secure your place with the €100 deposit',
     payText: 'Your place is confirmed once we receive the deposit. Places are limited, so we recommend making the transfer in the next few days.',
     lHolder: 'Account holder', lAmount: 'Amount', lRef: 'Reference',
@@ -145,7 +154,9 @@ function welcomeEmail(d) {
     + '</td></tr>'
     + '<tr><td style="padding:18px 28px 0"><div style="border:1px solid #eadcc8;border-radius:10px;padding:14px 18px">'
     + '<div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#c9791c;margin-bottom:4px">' + T.summary + '</div>'
-    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + row(T.lNest, esc(nest)) + (price ? row(T.lPrice, money(price)) : '') + '</table>'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + row(T.lNest, esc(nest))
+    + (bedTxt ? row(T.lBed, bedTxt) : '') + (mate ? row(T.lMate, esc(mate)) : '') + (price ? row(T.lPrice, money(price)) : '') + '</table>'
+    + (pairNote ? '<div style="font-size:14px;line-height:1.5;color:#4a4038;background:#fbf1e2;border-radius:8px;padding:10px 12px;margin-top:10px">' + pairNote + '</div>' : '')
     + '</div></td></tr>'
     + '<tr><td style="padding:18px 28px 0"><div style="background:#1a1612;border-radius:10px;padding:20px 20px 16px;color:#fffaf3">'
     + '<div style="font-family:Georgia,serif;font-size:21px;color:#f6cf7e;margin-bottom:6px">' + T.payTitle + '</div>'
@@ -174,7 +185,8 @@ function welcomeEmail(d) {
     + '</table></div>';
 
   var text = strip(T.hi) + '\n\n' + strip(T.p1) + '\n\n' + strip(T.p2) + '\n\n'
-    + T.summary + ': ' + nest + (price ? ' · ' + money(price) : '') + '\n\n'
+    + T.summary + ': ' + nest + (bedTxt ? ' · ' + bedTxt : '') + (price ? ' · ' + money(price) : '') + '\n'
+    + (mate ? T.lMate + ': ' + mate + '\n' : '') + (pairNote ? strip(pairNote) + '\n' : '') + '\n'
     + T.payTitle + '\n' + T.payText + '\n'
     + T.lHolder + ': ' + BANK.holder + '\nIBAN: ' + BANK.iban + '\n' + T.lAmount + ': ' + money(100) + '\n' + T.lRef + ': ' + ref + '\n'
     + (T.restLine ? T.restLine + '\n' : '') + '\n'
