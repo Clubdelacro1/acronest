@@ -43,6 +43,11 @@
   .langs button{background:none;border:0;color:var(--muted);cursor:pointer;padding:6px;font:inherit;font-size:.75rem;letter-spacing:.15em}
   @media (max-width:760px){.langs button{padding:13px 9px}}
   .langs button.on{color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--peach)}
+  .langs button{display:inline-flex;align-items:center;gap:7px}
+  .lflag{width:20px;height:13px;border-radius:2px;flex:none;background:center/cover no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.18);opacity:.65;transition:opacity .2s}
+  .langs button.on .lflag,.langs button:hover .lflag{opacity:1}
+  .fl-en{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='t'%3E%3Cpath d='M30,15h30v15zv15h-30zh-30v-15zv-15h30z'/%3E%3C/clipPath%3E%3Cpath d='M0,0v30h60v-30z' fill='%23012169'/%3E%3Cpath d='M0,0 60,30M60,0 0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0 60,30M60,0 0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0v30M0,15h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/svg%3E")}
+  .fl-es{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23c60b1e'/%3E%3Crect y='.5' width='3' height='1' fill='%23ffc400'/%3E%3C/svg%3E")}
   @media (max-width:560px){.logo span,.back{display:none}}
 
   /* Estructura */
@@ -168,7 +173,7 @@
   <a href="index.html" class="logo" aria-label="Acronest"><img src="img/logo.png" alt=""><span aria-hidden="true"><i>A</i><i>C</i><i>R</i><i>O</i><i>N</i><i>E</i><i>S</i><i>T</i></span></a>
   <div class="hright">
     <a href="index.html" class="back" data-t="back">← Back to site</a>
-    <div class="langs"><button data-set="en">EN</button><button data-set="es">ES</button></div>
+    <div class="langs"><button data-set="en"><i class="lflag fl-en"></i>EN</button><button data-set="es"><i class="lflag fl-es"></i>ES</button></div>
   </div>
 </header>
 
