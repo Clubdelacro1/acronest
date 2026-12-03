@@ -13,7 +13,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="img/logo.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
@@ -89,6 +90,8 @@
   .q .req{color:var(--peach)}
   .q .hint{display:block;color:var(--muted);font-size:.85rem;font-weight:350;margin-top:2px}
   .mate-note{margin-top:10px;font-size:.85rem;line-height:1.5;color:var(--gold);background:rgba(234,161,55,.08);border:1px solid rgba(234,161,55,.25);border-radius:8px;padding:10px 12px}
+  .kids-note{margin-top:10px;font-size:.85rem;line-height:1.55;color:var(--gold);background:rgba(234,161,55,.08);border:1px solid rgba(234,161,55,.25);border-radius:8px;padding:10px 12px}
+  .kids-note b{color:var(--ink)}
   input[type=text],input[type=email],input[type=tel],textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;font-size:1.1rem;padding:10px 2px;outline:none;transition:border-color .25s}
   textarea{resize:vertical;min-height:110px;border:1px solid var(--line);border-radius:8px;padding:14px}
   input:focus,textarea:focus{border-color:var(--peach)}
@@ -243,6 +246,21 @@
           <label for="share"><span data-t="q.share" id="l-share">Who are you sharing the double bed with?</span><span data-t="q.mate" id="l-mate" hidden>Who are you sharing the room with?</span> <span class="req" id="r-share" hidden>*</span></label>
           <input type="text" id="share" name="share" autocomplete="off">
           <p class="mate-note" data-t="q.mateNote">Each person registers separately: once you finish, send this page to the person you are sharing with so their place is reserved too.</p>
+          <p class="err" data-t="e.req">This field is required.</p>
+        </div>
+
+        <div class="q" id="q-kids">
+          <span class="lbl"><span data-t="q.kids">Are you coming with children?</span></span>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="kids" value="No"><span>No</span></label>
+            <label class="opt"><input type="radio" name="kids" value="Yes"><span data-t="k.yes">Yes</span></label>
+          </div>
+        </div>
+
+        <div class="q cond" id="c-kids" data-req="kidsinfo">
+          <label for="kidsinfo"><span data-t="q.kidsinfo">How many, and how old are they?</span> <span class="req">*</span></label>
+          <input type="text" id="kidsinfo" name="kidsinfo" autocomplete="off">
+          <p class="kids-note" data-t="q.kidsNote" data-html>Children are welcome 🌱 <b>Up to 2 years old:</b> free, sharing a bed with their family. <b>From 3 to 12:</b> they pay for their place (accommodation and meals). The price depends on their age and the nest, so message us on WhatsApp and we will work it out together. During classes and throughout the stay, children are under the care and responsibility of their own family: there is no childcare service.</p>
           <p class="err" data-t="e.req">This field is required.</p>
         </div>
       </fieldset>
@@ -430,6 +448,8 @@ var ES = {
   "n6":"Nido de 2 · dos camas","n6.p":"Habitación para 2 con dos camas individuales. Baños y duchas compartidos.",
   "n5.p":"Habitación privada para 2 con cama de matrimonio y baño privado.",
   "q.partner":"Nombre de tu pareja de dúo","q.bed":"¿Qué cama quieres en el Nido de 4?","b1":"Cama individual","b3":"Cama de matrimonio para compartir con alguien que conozcas",
+  "q.kids":"¿Vienes con peques?","k.yes":"Sí","q.kidsinfo":"¿Cuántos y qué edades tienen?",
+  "q.kidsNote":"Las infancias son bienvenidas 🌱 <b>Hasta 2 años:</b> gratis, comparten cama con su familia. <b>De 3 a 12 años:</b> pagan su lugar (alojamiento y comidas). El precio depende de la edad y del nido, así que escríbenos por WhatsApp y lo vemos juntos. Durante las clases y toda la estancia, cada peque está bajo el cuidado y la responsabilidad de su propia familia: no hay servicio de cuidado.",
   "q.share":"¿Con quién compartes la cama de matrimonio?","q.mate":"¿Con quién compartes la habitación?","q.mateNote":"Cada persona hace su propia inscripción: cuando termines, pásale esta página a quien comparte contigo para que su lugar también quede reservado.","soldout":"Ese nido se acaba de agotar. Elige otro, por favor.",
   "st2.no":"Paso 2 de 5","st2.t":"Cuéntanos <span class=\"it grad\">de ti</span>","st2.s":"Para estar en contacto antes del evento.",
   "q.name":"Nombre y apellido","q.email":"Correo electrónico","q.wa":"Número de WhatsApp","q.wa.h":"Con código de país, ej. +34 600 000 000","opt":"Opcional","q.from":"¿De dónde eres?",
@@ -501,6 +521,7 @@ function updatePrices(){
   document.getElementById('r-share').hidden = !mustShare;
   document.querySelector('.mate-note').hidden = !(pair || mustShare);
   document.getElementById('c-other').classList.toggle('show', val('payment') === 'Other');
+  document.getElementById('c-kids').classList.toggle('show', val('kids') === 'Yes');
 }
 // Borrador: guarda en este navegador lo que la persona va completando, para no perderlo si cierra la página
 var DRAFT = 'acronest-2027-form', draftStep = 0;
@@ -605,6 +626,7 @@ function collect(){
     partner: duo ? val('partner') : '', bed: n && n.dataset.dorm === '1' ? val('bed') : '', share_with: (n && n.dataset.pair === '1') || (n && n.dataset.dorm === '1' && val('bed').indexOf('Double') === 0) ? val('share') : '',
     disciplines: val('disciplines'), level: val('level'), role: val('role'), experience: val('experience'),
     diet: val('diet'), allergies: val('allergies'), travel: val('travel'), source: val('source'),
+    kids: val('kids') === 'Yes' ? 'Sí · ' + val('kidsinfo') : (val('kids') === 'No' ? 'No' : ''),
     payment: val('payment'), payment_other: val('payment') === 'Other' ? val('payother') : '', terms: val('terms') ? 'Accepted' : ''
   };
 }
@@ -649,5 +671,7 @@ setLang(saved || ((navigator.language||'').toLowerCase().indexOf('es') === 0 ? '
 document.querySelectorAll('.langs button').forEach(function(b){ b.onclick = function(){ setLang(b.dataset.set); }; });
 updatePrices(); if (draftStep > 0) go(draftStep);
 </script>
+<!-- Cloudflare Web Analytics: cuenta visitas sin cookies -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2b6e39fc96554d748b51eaa054e4e430"}'></script>
 </body>
 </html>
