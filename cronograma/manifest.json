@@ -1,0 +1,12 @@
+{
+  "name": "Cronograma Acronest 2027",
+  "short_name": "Acronest",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#030405",
+  "theme_color": "#030405",
+  "icons": [
+    { "src": "../img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

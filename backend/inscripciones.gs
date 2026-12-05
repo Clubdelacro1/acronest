@@ -13,7 +13,7 @@ var COLUMNS = [
   ['bed', 'Cama'], ['share_with', 'Comparte cama con'], ['disciplines', 'Disciplinas'], ['level', 'Nivel'], ['role', 'Rol'],
   ['experience', 'Experiencia'], ['diet', 'Comida'], ['allergies', 'Alergias'], ['source', 'Cómo se enteró'],
   ['payment', 'Forma de pago'], ['payment_other', 'Pago (otro)'], ['terms', 'Condiciones'], ['language', 'Idioma'],
-  ['deposit', 'Seña recibida'], ['notes', 'Notas'], ['travel', 'Cómo viene'], ['kids', 'Peques']
+  ['deposit', 'Seña recibida'], ['notes', 'Notas'], ['travel', 'Cómo viene'], ['kids', 'Peques'], ['extra_nights', 'Noche extra'], ['code', 'Código de descuento']
 ];
 
 function doPost(e) {
@@ -81,6 +81,10 @@ function welcomeEmail(d) {
   var bedTxt = d.nest === '4-person nest' ? (double4 ? (es ? 'Cama de matrimonio' : 'Double bed') : (es ? 'Cama individual' : 'Single bed')) : '';
   var mate = String(d.share_with || '');
   var kidsTxt = /^Sí/.test(String(d.kids || '')) ? String(d.kids).replace(/^Sí · /, '') : '';
+  var extraTxt = String(d.extra_nights || '').trim();
+  if (extraTxt) extraTxt = es
+    ? extraTxt.replace('Martes 6', 'noche del martes 6').replace('Domingo 11', 'noche del domingo 11')
+    : extraTxt.replace('Martes 6', 'Tuesday 6 night').replace('Domingo 11', 'Sunday 11 night');
   var pairNest = double4 || ['2-person nest', '2-person twin nest', 'Love nest'].indexOf(d.nest) > -1;
   var REG = 'https://acronestfest.com/inscripcion.html';
   var pairNote = !pairNest ? '' : es
@@ -102,7 +106,7 @@ function welcomeEmail(d) {
     hi: 'Hola ' + esc(d.name) + ',',
     p1: '¡Qué alegría que vengas! Ya eres parte de <b>Acronest 2027</b>, nuestra 4ª edición: cinco días de acro, movimiento, naturaleza y comunidad en el Cortijo Casería del Mercado, en Las Alpujarras (Granada).',
     p2: 'Del <b>7 al 11 de julio de 2027</b> vamos a compartir talleres, jams, masajes, comida rica y noches bajo las estrellas. Lo estamos preparando con muchísimo cariño para que te sientas en casa desde el primer momento.',
-    summary: 'Tu inscripción', lNest: 'Nido', lPrice: 'Precio', lBed: 'Cama', lMate: 'Compartes con', lKids: 'Peques',
+    summary: 'Tu inscripción', lNest: 'Nido', lPrice: 'Precio', lBed: 'Cama', lMate: 'Compartes con', lKids: 'Peques', lExtra: 'Noche extra', extraNote: 'a confirmar: te escribimos con la disponibilidad y el precio',
     payTitle: 'Reserva tu plaza con la seña de 100 €',
     payText: 'Tu plaza queda confirmada cuando recibimos la seña. Las plazas son limitadas, así que te recomendamos hacer la transferencia en los próximos días.',
     lHolder: 'Titular', lAmount: 'Importe', lRef: 'Concepto',
@@ -119,7 +123,7 @@ function welcomeEmail(d) {
     hi: 'Hi ' + esc(d.name) + ',',
     p1: 'We are so happy you are coming! You are now part of <b>Acronest 2027</b>, our 4th edition: five days of acro, movement, nature and community at Cortijo Casería del Mercado, in Las Alpujarras (Granada, Spain).',
     p2: 'From <b>7 to 11 July 2027</b> we will share workshops, jams, massage, delicious food and nights under the stars. We are preparing it with lots of love so you feel at home from the very first moment.',
-    summary: 'Your registration', lNest: 'Nest', lPrice: 'Price', lBed: 'Bed', lMate: 'Sharing with', lKids: 'Children',
+    summary: 'Your registration', lNest: 'Nest', lPrice: 'Price', lBed: 'Bed', lMate: 'Sharing with', lKids: 'Children', lExtra: 'Extra night', extraNote: 'to be confirmed: we will message you about availability and price',
     payTitle: 'Secure your place with the €100 deposit',
     payText: 'Your place is confirmed once we receive the deposit. Places are limited, so we recommend making the transfer in the next few days.',
     lHolder: 'Account holder', lAmount: 'Amount', lRef: 'Reference',
@@ -156,7 +160,7 @@ function welcomeEmail(d) {
     + '<tr><td style="padding:18px 28px 0"><div style="border:1px solid #eadcc8;border-radius:10px;padding:14px 18px">'
     + '<div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#c9791c;margin-bottom:4px">' + T.summary + '</div>'
     + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + row(T.lNest, esc(nest))
-    + (bedTxt ? row(T.lBed, bedTxt) : '') + (mate ? row(T.lMate, esc(mate)) : '') + (kidsTxt ? row(T.lKids, esc(kidsTxt)) : '') + (price ? row(T.lPrice, money(price)) : '') + '</table>'
+    + (bedTxt ? row(T.lBed, bedTxt) : '') + (mate ? row(T.lMate, esc(mate)) : '') + (kidsTxt ? row(T.lKids, esc(kidsTxt)) : '') + (extraTxt ? row(T.lExtra, esc(extraTxt) + '<br><span style="font-size:12px;color:#8a7d70">' + T.extraNote + '</span>') : '') + (price ? row(T.lPrice, money(price)) : '') + '</table>'
     + (pairNote ? '<div style="font-size:14px;line-height:1.5;color:#4a4038;background:#fbf1e2;border-radius:8px;padding:10px 12px;margin-top:10px">' + pairNote + '</div>' : '')
     + '</div></td></tr>'
     + '<tr><td style="padding:18px 28px 0"><div style="background:#1a1612;border-radius:10px;padding:20px 20px 16px;color:#fffaf3">'
@@ -187,7 +191,7 @@ function welcomeEmail(d) {
 
   var text = strip(T.hi) + '\n\n' + strip(T.p1) + '\n\n' + strip(T.p2) + '\n\n'
     + T.summary + ': ' + nest + (bedTxt ? ' · ' + bedTxt : '') + (price ? ' · ' + money(price) : '') + '\n'
-    + (mate ? T.lMate + ': ' + mate + '\n' : '') + (kidsTxt ? T.lKids + ': ' + kidsTxt + '\n' : '') + (pairNote ? strip(pairNote) + '\n' : '') + '\n'
+    + (mate ? T.lMate + ': ' + mate + '\n' : '') + (kidsTxt ? T.lKids + ': ' + kidsTxt + '\n' : '') + (extraTxt ? T.lExtra + ': ' + extraTxt + ' (' + T.extraNote + ')\n' : '') + (pairNote ? strip(pairNote) + '\n' : '') + '\n'
     + T.payTitle + '\n' + T.payText + '\n'
     + T.lHolder + ': ' + BANK.holder + '\nIBAN: ' + BANK.iban + '\n' + T.lAmount + ': ' + money(100) + '\n' + T.lRef + ': ' + ref + '\n'
     + (T.restLine ? T.restLine + '\n' : '') + '\n'
@@ -243,6 +247,7 @@ function doGet(e) {
   var out = { ok: false };
   try {
     if (e && e.parameter && e.parameter.action === 'stock') out = { ok: true, stock: getStock() };
+    if (e && e.parameter && e.parameter.action === 'crono') out = getCrono();
   } catch (err) { out = { ok: false, error: String(err) }; }
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -318,4 +323,114 @@ function getStock(ss) {
   var out = {};
   v.forEach(function (r) { if (r[1]) out[String(r[1])] = { cap: Number(r[3]) || 0, left: Number(r[5]) || 0 }; });
   return out;
+}
+
+/* ───────────────────────── Cronograma (app acronestfest.com/cronograma) ─────────────────────────
+ * La app pide ?action=crono y muestra lo que haya en las pestañas "Cronograma" y "Avisos".
+ * Así la planilla de inscripciones no tiene que estar compartida con nadie.
+ * Cronograma: Día | Desde | Hasta | Bloque | Actividad | Actividad (EN) | Detalle | Detalle (EN) | Nivel | Tipo
+ *   Nivel: "Inicial – Intermedio" (lila) / "Intermedio – Avanzado" (naranja) / vacío = para todos.
+ *   Tipo: comida / noche (o vacío).
+ *   Las filas con el mismo día, hora y Bloque se muestran juntas, una al lado de la otra (workshops en paralelo).
+ * Avisos: Aviso | Aviso (EN) | Hora  → aparecen arriba de todo en la app mientras estén escritos.
+ */
+var CRONO_HEAD = ['Día', 'Desde', 'Hasta', 'Bloque', 'Actividad', 'Actividad (EN)', 'Detalle', 'Detalle (EN)', 'Nivel', 'Tipo'];
+var NIV_1 = 'Inicial – Intermedio', NIV_2 = 'Intermedio – Avanzado';
+function cronoWorkshops(dia, desde, hasta) {
+  return [
+    [dia, desde, hasta, 'Workshops', 'Workshop', 'Workshop', '', '', NIV_1, ''],
+    [dia, desde, hasta, 'Workshops', 'Workshop', 'Workshop', '', '', NIV_2, '']
+  ];
+}
+// Mañana igual todos los días (jueves a domingo): desayuno, práctica, demo, workshops, jam y almuerzo.
+function cronoManana(dia, prac, pracEn) {
+  return [].concat(
+    [[dia, '08:00', '09:30', '', 'Desayuno', 'Breakfast', '', '', '', 'comida'],
+     [dia, '09:30', '10:30', '', prac, pracEn, '', '', '', ''],
+     [dia, '10:30', '10:45', '', 'Demo', 'Demo', 'Presentación de los workshops', 'Workshop presentations', '', '']],
+    cronoWorkshops(dia, '10:45', '12:45'),
+    [[dia, '12:45', '13:30', '', 'Jam', 'Jam', '', '', '', ''],
+     [dia, '13:30', '16:30', '', 'Almuerzo', 'Lunch', '', '', '', 'comida']]
+  );
+}
+var CRONO_BASE = [].concat(
+  [['Miércoles', '14:00', '16:30', '', 'Llegada y registro', 'Registration', 'Check-in en el Cortijo', 'Check-in at the Cortijo', '', ''],
+   ['Miércoles', '16:30', '18:00', '', 'Círculo de apertura', 'Open circle', 'Búsqueda del tesoro', 'Treasure hunt', '', ''],
+   ['Miércoles', '18:00', '20:00', '', 'Warm up, dinámicas y juegos', 'Warm-up, games & dynamics', 'Un poco de todo', 'A mix of everything', '', ''],
+   ['Miércoles', '20:00', '21:30', '', 'Cena', 'Dinner', '', '', '', 'comida'],
+   ['Miércoles', '21:30', '', '', 'Super jam', 'Super jam', '', '', '', 'noche']],
+  cronoManana('Jueves', 'Yoga', 'Yoga'),
+  [['Jueves', '16:30', '18:00', '', 'Acrobacia', 'Acrobatics', '', '', '', '']],
+  cronoWorkshops('Jueves', '18:00', '20:00'),
+  [['Jueves', '20:00', '21:30', '', 'Cena', 'Dinner', '', '', '', 'comida'],
+   ['Jueves', '21:30', '', '', 'Museo night', 'Museum night', '', '', '', 'noche']],
+  cronoManana('Viernes', 'Handstand', 'Handstand'),
+  [['Viernes', '16:30', '18:00', '', 'Pool party', 'Pool party', '', '', '', ''],
+   ['Viernes', '18:00', '20:00', '', 'Jam con coach', 'Coached jam', '', '', '', ''],
+   ['Viernes', '20:00', '21:30', '', 'Cena', 'Dinner', '', '', '', 'comida'],
+   ['Viernes', '21:30', '', '', 'Lunar night', 'Lunar night', '', '', '', 'noche']],
+  cronoManana('Sábado', 'Yoga', 'Yoga'),
+  [['Sábado', '16:30', '18:00', '', 'Acrobacia', 'Acrobatics', '', '', '', '']],
+  cronoWorkshops('Sábado', '18:00', '20:00'),
+  [['Sábado', '20:00', '21:30', '', 'Cena', 'Dinner', '', '', '', 'comida'],
+   ['Sábado', '21:30', '', '', 'Varieté y fiesta', 'Variety show & party', '', '', '', 'noche']],
+  cronoManana('Domingo', 'Libre', 'Free time'),
+  [['Domingo', '16:30', '17:00', '', 'Despedida', 'Farewell', 'Pueden quedarse en el Cortijo hasta las 17 h. ¡Nos vemos en la próxima!', 'You can stay at the Cortijo until 5 pm. See you next time!', '', '']]
+);
+
+/** Arma las pestañas Cronograma y Avisos. Si Cronograma no existe o está vacía, la completa con el cronograma base. */
+function setupCrono(ss) {
+  ss = ss || SpreadsheetApp.openById(SHEET_ID);
+  var ink = '#1b1530', n = CRONO_HEAD.length;
+  var vieja = ss.getSheetByName('Cronogroma'); // la grilla original pegada a mano queda como referencia
+  if (vieja && !ss.getSheetByName('Cronograma 2026')) vieja.setName('Cronograma 2026');
+  var s = ss.getSheetByName('Cronograma') || ss.insertSheet('Cronograma');
+  if (s.getLastRow() <= 1) {
+    s.clear(); s.clearConditionalFormatRules();
+    s.getRange(1, 1, 400, n).clearDataValidations().setNumberFormat('@');
+    s.getRange(1, 1, 1, n).setValues([CRONO_HEAD]).setFontWeight('bold').setBackground(ink).setFontColor('#ffffff');
+    s.getRange(2, 1, CRONO_BASE.length, n).setValues(CRONO_BASE);
+    s.getRange(2, 1, 399, 1).setDataValidation(SpreadsheetApp.newDataValidation()
+      .requireValueInList(['Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'], true).build());
+    s.getRange(2, 9, 399, 1).setDataValidation(SpreadsheetApp.newDataValidation()
+      .requireValueInList([NIV_1, NIV_2], true).setAllowInvalid(false).build());
+    s.getRange(2, 10, 399, 1).setDataValidation(SpreadsheetApp.newDataValidation()
+      .requireValueInList(['comida', 'noche'], true).setAllowInvalid(false).build());
+    s.setFrozenRows(1);
+    s.setColumnWidth(1, 95); s.setColumnWidths(2, 2, 65); s.setColumnWidth(4, 95);
+    s.setColumnWidths(5, 2, 190); s.setColumnWidths(7, 2, 240); s.setColumnWidth(9, 170); s.setColumnWidth(10, 80);
+    var r = s.getRange(2, 1, 399, n);
+    s.setConditionalFormatRules([
+      SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=$I2="' + NIV_1 + '"').setBackground('#e3dcfb').setRanges([r]).build(),
+      SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=$I2="' + NIV_2 + '"').setBackground('#fbe3bf').setRanges([r]).build(),
+      SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=$J2="comida"').setBackground('#eeeeee').setRanges([r]).build(),
+      SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=$J2="noche"').setBackground('#d6d9f5').setRanges([r]).build()
+    ]);
+    // líneas entre días
+    var dias = s.getRange(2, 1, CRONO_BASE.length, 1).getValues();
+    for (var i = 1; i < dias.length; i++) if (dias[i][0] !== dias[i - 1][0])
+      s.getRange(i + 2, 1, 1, n).setBorder(true, null, null, null, null, null, ink, SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
+    s.getRange(1, 12).setValue('Colores: lila = Inicial – Intermedio · naranja = Intermedio – Avanzado · gris = comida · azul = noche. Los workshops con el mismo día, hora y Bloque salen uno al lado del otro en la app.')
+      .setFontColor('#777777').setFontStyle('italic');
+  }
+  if (!ss.getSheetByName('Avisos')) {
+    var a = ss.insertSheet('Avisos');
+    a.getRange(1, 1, 1, 3).setValues([['Aviso', 'Aviso (EN)', 'Hora']]).setFontWeight('bold').setBackground(ink).setFontColor('#ffffff');
+    a.setFrozenRows(1); a.setColumnWidths(1, 2, 380); a.setColumnWidth(3, 90);
+    a.getRange(1, 5).setValue('Lo que escribas acá aparece arriba de todo en la app del cronograma. Bórralo cuando ya no haga falta.')
+      .setFontColor('#777777').setFontStyle('italic');
+  }
+}
+
+/** Devuelve { ok, filas, avisos } para la app del cronograma. */
+function getCrono(ss) {
+  ss = ss || SpreadsheetApp.openById(SHEET_ID);
+  var c = ss.getSheetByName('Cronograma'), a = ss.getSheetByName('Avisos');
+  var filas = c && c.getLastRow() > 1 ? c.getRange(2, 1, c.getLastRow() - 1, CRONO_HEAD.length).getDisplayValues() : [];
+  var avisos = a && a.getLastRow() > 1 ? a.getRange(2, 1, a.getLastRow() - 1, 3).getDisplayValues() : [];
+  return {
+    ok: true,
+    filas: filas.filter(function (f) { return f[0] && f[1]; }),
+    avisos: avisos.filter(function (f) { return String(f[0]).trim() || String(f[1]).trim(); })
+  };
 }

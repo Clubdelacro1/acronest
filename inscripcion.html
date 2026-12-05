@@ -263,6 +263,15 @@
           <p class="kids-note" data-t="q.kidsNote" data-html>Children are welcome 🌱 <b>Up to 2 years old:</b> free, sharing a bed with their family. <b>From 3 to 12:</b> they pay for their place (accommodation and meals). The price depends on their age and the nest, so message us on WhatsApp and we will work it out together. During classes and throughout the stay, children are under the care and responsibility of their own family: there is no childcare service.</p>
           <p class="err" data-t="e.req">This field is required.</p>
         </div>
+
+        <div class="q" id="q-extra">
+          <span class="lbl"><span data-t="q.extra">Would you like to stay an extra night?</span><span class="hint" data-t="opt">Optional</span></span>
+          <div class="opts col">
+            <label class="opt"><input type="checkbox" name="extra" value="Martes 6"><span data-t="x1">Tuesday 6 night · arrive a day early</span></label>
+            <label class="opt"><input type="checkbox" name="extra" value="Domingo 11"><span data-t="x2">Sunday 11 night · leave on Monday 12</span></label>
+          </div>
+          <p class="kids-note" data-t="q.extraNote">Subject to availability. We will message you to confirm availability and the price of the extra night.</p>
+        </div>
       </fieldset>
 
       <!-- 2 · Datos -->
@@ -377,6 +386,11 @@
         <h2 data-t="st5.t" data-html>Secure your <span class="it grad">place</span></h2>
         <p class="sub" data-t="st5.s">To save your spot we ask for a €100 deposit by bank transfer. You will see the bank details on the next screen.</p>
 
+        <div class="q">
+          <label for="code"><span data-t="q.code">Do you have a discount code?</span><span class="hint" data-t="q.code.h">If you received an invitation as part of the Acronest family, write your code here — optional</span></label>
+          <input type="text" id="code" name="code" autocomplete="off">
+        </div>
+
         <div class="q" data-req="payment">
           <span class="lbl"><span data-t="q.pay">How would you like to pay the rest?</span> <span class="req">*</span></span>
           <div class="opts col">
@@ -448,6 +462,9 @@ var ES = {
   "n6":"Nido de 2 · dos camas","n6.p":"Habitación para 2 con dos camas individuales. Baños y duchas compartidos.",
   "n5.p":"Habitación privada para 2 con cama de matrimonio y baño privado.",
   "q.partner":"Nombre de tu pareja de dúo","q.bed":"¿Qué cama quieres en el Nido de 4?","b1":"Cama individual","b3":"Cama de matrimonio para compartir con alguien que conozcas",
+  "q.extra":"¿Quieres quedarte una noche extra?","x1":"Noche del martes 6 · llegar un día antes","x2":"Noche del domingo 11 · irte el lunes 12",
+  "q.extraNote":"Sujeto a disponibilidad. Te escribimos para confirmar si hay lugar y el precio de la noche extra.",
+  "q.code":"¿Tienes un código de descuento?","q.code.h":"Si recibiste la invitación de la familia Acronest, escribe aquí tu código — opcional",
   "q.kids":"¿Vienes con peques?","k.yes":"Sí","q.kidsinfo":"¿Cuántos y qué edades tienen?",
   "q.kidsNote":"Las infancias son bienvenidas 🌱 <b>Hasta 2 años:</b> gratis, comparten cama con su familia. <b>De 3 a 12 años:</b> pagan su lugar (alojamiento y comidas). El precio depende de la edad y del nido, así que escríbenos por WhatsApp y lo vemos juntos. Durante las clases y toda la estancia, cada peque está bajo el cuidado y la responsabilidad de su propia familia: no hay servicio de cuidado.",
   "q.share":"¿Con quién compartes la cama de matrimonio?","q.mate":"¿Con quién compartes la habitación?","q.mateNote":"Cada persona hace su propia inscripción: cuando termines, pásale esta página a quien comparte contigo para que su lugar también quede reservado.","soldout":"Ese nido se acaba de agotar. Elige otro, por favor.",
@@ -627,6 +644,7 @@ function collect(){
     disciplines: val('disciplines'), level: val('level'), role: val('role'), experience: val('experience'),
     diet: val('diet'), allergies: val('allergies'), travel: val('travel'), source: val('source'),
     kids: val('kids') === 'Yes' ? 'Sí · ' + val('kidsinfo') : (val('kids') === 'No' ? 'No' : ''),
+    extra_nights: val('extra'), code: val('code'),
     payment: val('payment'), payment_other: val('payment') === 'Other' ? val('payother') : '', terms: val('terms') ? 'Accepted' : ''
   };
 }
