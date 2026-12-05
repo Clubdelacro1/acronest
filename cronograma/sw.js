@@ -1,5 +1,5 @@
 // Guarda la app para que funcione sin señal. Subir la versión al publicar cambios.
-const CACHE = 'acronest-crono-v1';
+const CACHE = 'acronest-crono-v2';
 const BASE = ['./', 'index.html', 'manifest.json', '../img/logo.png', '../img/lugar/l26.jpg', '../img/apple-touch-icon.png', '../img/favicon.png'];
 
 self.addEventListener('install', e => {
