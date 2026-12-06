@@ -429,5 +429,7 @@ addEventListener('online', actualizar);
 addEventListener('offline', renderEstado);
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache:'none' });
 </script>
+<!-- Cloudflare Web Analytics: cuenta visitas sin cookies -->
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2b6e39fc96554d748b51eaa054e4e430"}'></script>
 </body>
 </html>

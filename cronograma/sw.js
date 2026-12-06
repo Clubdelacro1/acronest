@@ -1,5 +1,5 @@
 // Guarda la app para que funcione sin señal. Subir la versión al publicar cambios.
-const CACHE = 'acronest-crono-v2';
+const CACHE = 'acronest-crono-v3';
 const BASE = ['./', 'index.html', 'manifest.json', '../img/logo.png', '../img/lugar/l26.jpg', '../img/apple-touch-icon.png', '../img/favicon.png'];
 
 self.addEventListener('install', e => {
@@ -10,7 +10,7 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || /script\.google(usercontent)?\.com$/.test(url.hostname)) return; // los datos siempre por red
+  if (e.request.method !== 'GET' || /(script\.google(usercontent)?|cloudflareinsights)\.com$/.test(url.hostname)) return; // los datos y el contador de visitas siempre por red
   // red primero (para tener lo último) y, si no hay señal, lo guardado
   e.respondWith(
     fetch(url.origin === location.origin ? new Request(e.request.url, { cache: 'no-cache' }) : e.request).then(r => {
