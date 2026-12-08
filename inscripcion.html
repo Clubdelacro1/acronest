@@ -92,6 +92,11 @@
   .mate-note{margin-top:10px;font-size:.85rem;line-height:1.5;color:var(--gold);background:rgba(234,161,55,.08);border:1px solid rgba(234,161,55,.25);border-radius:8px;padding:10px 12px}
   .kids-note{margin-top:10px;font-size:.85rem;line-height:1.55;color:var(--gold);background:rgba(234,161,55,.08);border:1px solid rgba(234,161,55,.25);border-radius:8px;padding:10px 12px}
   .kids-note b{color:var(--ink)}
+  .policy{margin:8px 0 18px;border:1px solid rgba(234,161,55,.45);background:rgba(234,161,55,.08);border-radius:10px;padding:14px 16px}
+  .policy-t{margin:0 0 8px;font-weight:700;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+  .policy ul{margin:0;padding-left:18px;font-size:.95rem;line-height:1.55}
+  .policy li{margin:0 0 6px}
+  .policy b{color:var(--ink)}
   input[type=text],input[type=email],input[type=tel],textarea{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:inherit;font-size:1.1rem;padding:10px 2px;outline:none;transition:border-color .25s}
   textarea{resize:vertical;min-height:110px;border:1px solid var(--line);border-radius:8px;padding:14px}
   input:focus,textarea:focus{border-color:var(--peach)}
@@ -406,8 +411,16 @@
           <input type="text" id="payother" name="payother">
         </div>
 
+        <div class="policy">
+          <p class="policy-t" data-t="pol.t">Cancellation policy</p>
+          <ul>
+            <li data-t="pol.1" data-html><b>Tickets are non-refundable.</b> What you pay (deposit included) is not returned if you cannot come.</li>
+            <li data-t="pol.2" data-html><b>You can transfer your place</b> to someone else until the day before the event. If the price has gone up since you registered, the new person pays the difference.</li>
+            <li data-t="pol.3" data-html><b>To transfer it,</b> message us on WhatsApp and we will send you the steps.</li>
+          </ul>
+        </div>
         <div class="q" data-req="terms">
-          <label class="check"><input type="checkbox" name="terms" value="yes"><span data-t="q.terms">I understand that tickets are non-refundable, but can be transferred to someone else until the day before the event (updated to the current price).</span></label>
+          <label class="check"><input type="checkbox" name="terms" value="yes"><span data-t="q.terms">I have read and accept the cancellation policy.</span></label>
           <p class="err" data-t="e.terms">Please accept to continue.</p>
         </div>
       </fieldset>
@@ -483,7 +496,11 @@ var ES = {
   "st5.no":"Paso 5 de 5","st5.t":"Reserva tu <span class=\"it grad\">plaza</span>","st5.s":"Para reservar tu plaza pedimos una seña de 100 € por transferencia bancaria. En la pantalla siguiente verás los datos.",
   "q.pay":"¿Cómo quieres pagar el resto?","p1":"100 € ahora + el resto en efectivo en el evento","p2":"100 € ahora + el resto en 3 cuotas","p3":"Otra forma — profesores, voluntarios, etc.",
   "q.other":"¿Cuál es tu acuerdo de pago?",
-  "q.terms":"Entiendo que las entradas no son reembolsables, pero se pueden transferir a otra persona hasta el día anterior al evento (actualizadas al precio vigente).",
+  "q.terms":"He leído y acepto la política de cancelación.",
+  "pol.t":"Política de cancelación",
+  "pol.1":"<b>Las entradas no son reembolsables.</b> Lo que pagues (seña incluida) no se devuelve si no puedes venir.",
+  "pol.2":"<b>Puedes pasar tu plaza</b> a otra persona hasta el día anterior al evento. Si el precio subió desde que te inscribiste, la persona nueva paga la diferencia.",
+  "pol.3":"<b>Para hacerlo,</b> escríbenos por WhatsApp y te mandamos los pasos.",
   "e.req":"Este campo es obligatorio.","e.pick":"Elige una opción.","e.email":"Escribe un correo válido.","e.terms":"Acepta para continuar.",
   "prev":"← Atrás","next":"Continuar","send":"Enviar inscripción","sending":"Enviando…",
   "fail":"No pudimos enviar tu inscripción. Prueba de nuevo o escríbenos a acronest.fest@gmail.com.",
@@ -645,7 +662,7 @@ function collect(){
     diet: val('diet'), allergies: val('allergies'), travel: val('travel'), source: val('source'),
     kids: val('kids') === 'Yes' ? 'Sí · ' + val('kidsinfo') : (val('kids') === 'No' ? 'No' : ''),
     extra_nights: val('extra'), code: val('code'),
-    payment: val('payment'), payment_other: val('payment') === 'Other' ? val('payother') : '', terms: val('terms') ? 'Accepted' : ''
+    payment: val('payment'), payment_other: val('payment') === 'Other' ? val('payother') : '', terms: val('terms') ? 'Aceptó la política de cancelación' : ''
   };
 }
 // Evita que la planilla interprete como fórmula los textos que empiezan con + = - @ (ej. teléfonos)

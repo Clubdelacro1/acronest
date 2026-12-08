@@ -115,6 +115,7 @@ function welcomeEmail(d) {
     howTitle: 'Cómo llegar al Cortijo', howText: 'Te dejamos toda la info para llegar en coche, autobús o avión, y el shuttle desde la estación.', howBtn: 'Ver cómo llegar',
     howHelp: 'Nos dijiste que todavía no sabes cómo vas a venir: tranquilo/a, te escribimos para ayudarte a organizar el viaje.',
     groupTitle: 'Únete a la Comunidad Acronest', groupText: 'En este grupo de WhatsApp compartimos toda la información del evento: cronograma, profes, cómo llegar y novedades.', groupBtn: 'Unirme al grupo',
+    polT: 'Política de cancelación', pol: ['<b>Las entradas no son reembolsables.</b> Lo que pagues (seña incluida) no se devuelve si no puedes venir.', '<b>Puedes pasar tu plaza</b> a otra persona hasta el día anterior al evento. Si el precio subió desde que te inscribiste, la persona nueva paga la diferencia.', '<b>Para hacerlo,</b> escríbenos por WhatsApp y te mandamos los pasos.'],
     next: 'Y también puedes seguirnos en Instagram <a href="https://instagram.com/acro.nest" style="color:#c9791c">@acro.nest</a>.',
     bye: '¡Nos vemos en el Cortijo!', sign: 'Un abrazo grande,<br>Coni y Rob'
   } : {
@@ -132,6 +133,7 @@ function welcomeEmail(d) {
     howTitle: 'How to get to the Cortijo', howText: 'Here is everything you need to get there by car, bus or plane, plus the shuttle from the bus station.', howBtn: 'See how to get there',
     howHelp: 'You told us you don\'t know yet how you are coming: no worries, we will write to you to help you plan the trip.',
     groupTitle: 'Join the Acronest Community', groupText: 'In this WhatsApp group we share all the event information: schedule, teachers, how to get there and news.', groupBtn: 'Join the group',
+    polT: 'Cancellation policy', pol: ['<b>Tickets are non-refundable.</b> What you pay (deposit included) is not returned if you cannot come.', '<b>You can transfer your place</b> to someone else until the day before the event. If the price has gone up since you registered, the new person pays the difference.', '<b>To transfer it,</b> message us on WhatsApp and we will send you the steps.'],
     next: 'You can also follow us on Instagram <a href="https://instagram.com/acro.nest" style="color:#c9791c">@acro.nest</a>.',
     bye: 'See you at the Cortijo!', sign: 'Big hug,<br>Coni &amp; Rob'
   };
@@ -182,6 +184,9 @@ function welcomeEmail(d) {
     + '<div style="font-size:14px;line-height:1.5;color:#4a4038;margin-bottom:14px">' + T.groupText + '</div>'
     + '<a href="' + GROUP + '" style="display:inline-block;background:#25d366;color:#ffffff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 26px;border-radius:999px">' + T.groupBtn + ' →</a>'
     + '</div></td></tr>'
+    + '<tr><td style="padding:18px 28px 0"><div style="border:1px solid #eadcc8;border-radius:10px;padding:14px 18px;font-size:14px;line-height:1.55;color:#4a4038">'
+    + '<div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#c9791c;margin-bottom:6px">' + T.polT + '</div>'
+    + T.pol.map(function (x) { return '<div style="margin:0 0 6px">• ' + x + '</div>'; }).join('') + '</div></td></tr>'
     + '<tr><td style="padding:18px 28px 0;font-size:15px;line-height:1.6;color:#4a4038">' + T.next + '</td></tr>'
     + '<tr><td style="padding:22px 28px 30px;font-size:16px;line-height:1.6">' + T.bye + '<br>'
     + '<span style="font-family:Georgia,serif;font-style:italic;font-size:19px;color:#c9791c">' + T.sign + '</span></td></tr>'
@@ -198,6 +203,7 @@ function welcomeEmail(d) {
     + T.receipt + '\n• Rober: +54 9 11 2335 7818\n• Coni: +56 9 9841 9773\n\n'
     + T.howTitle + '\n' + T.howText + '\n' + (unsure ? T.howHelp + '\n' : '') + HOW + '\n\n'
     + T.groupTitle + '\n' + T.groupText + '\n' + GROUP + '\n\n'
+    + T.polT + '\n' + T.pol.map(function (x) { return '- ' + strip(x); }).join('\n') + '\n\n'
     + strip(T.next) + '\n\n' + T.bye + '\n' + strip(T.sign);
 
   return { subject: T.subject, text: text, html: html };
