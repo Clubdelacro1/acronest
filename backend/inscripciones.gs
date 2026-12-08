@@ -248,6 +248,7 @@ function doGet(e) {
   try {
     if (e && e.parameter && e.parameter.action === 'stock') out = { ok: true, stock: getStock() };
     if (e && e.parameter && e.parameter.action === 'crono') out = getCrono();
+    if (e && e.parameter && e.parameter.action === 'wa') out = waEnviados(e.parameter);
   } catch (err) { out = { ok: false, error: String(err) }; }
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -433,4 +434,38 @@ function getCrono(ss) {
     filas: filas.filter(function (f) { return f[0] && f[1]; }),
     avisos: avisos.filter(function (f) { return String(f[0]).trim() || String(f[1]).trim(); })
   };
+}
+
+/* ---------- Invitaciones por WhatsApp: quién ya recibió el mensaje ----------
+ * Los archivos de Rober y de Coni marcan aquí cada envío, así los dos ven lo mismo.
+ * Solo se guarda el número de la persona en la lista (1 a 86), sin nombres ni teléfonos.
+ * ?action=wa                 → lista de números ya enviados
+ * ?action=wa&n=12&quien=Coni → marca el 12 como enviado
+ * ?action=wa&n=12&off=1      → lo desmarca
+ */
+function waEnviados(p) {
+  var ss = SpreadsheetApp.openById(SHEET_ID);
+  var s = ss.getSheetByName('WhatsApp enviados');
+  if (!s) {
+    s = ss.insertSheet('WhatsApp enviados');
+    s.getRange(1, 1, 1, 3).setValues([['N°', 'Quién', 'Cuándo']]).setFontWeight('bold');
+    s.setFrozenRows(1);
+  }
+  var n = parseInt(p.n, 10);
+  if (n > 0 && n < 1000) {
+    var lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      var last = s.getLastRow();
+      var nums = last > 1 ? s.getRange(2, 1, last - 1, 1).getValues().map(function (r) { return Number(r[0]); }) : [];
+      var i = nums.indexOf(n);
+      if (p.off) { if (i > -1) s.deleteRow(i + 2); }
+      else if (i < 0) s.appendRow([n, String(p.quien || '').slice(0, 20), new Date()]);
+    } finally { lock.releaseLock(); }
+  }
+  var fin = s.getLastRow();
+  var lista = fin > 1 ? s.getRange(2, 1, fin - 1, 2).getValues() : [];
+  var enviados = {};
+  lista.forEach(function (r) { if (r[0]) enviados[Number(r[0])] = String(r[1] || ''); });
+  return { ok: true, enviados: enviados };
 }
