@@ -448,7 +448,11 @@ function getCrono(ss) {
  * ?action=wa&n=12&quien=Coni → marca el 12 como enviado
  * ?action=wa&n=12&off=1      → lo desmarca
  */
+function waClave_() { return PropertiesService.getScriptProperties().getProperty('WA_KEY') || ''; }
+
 function waEnviados(p) {
+  var clave = waClave_();
+  if (clave && p.key !== clave) return { ok: false, error: 'clave' }; // con clave: solo quien tiene el link
   var ss = SpreadsheetApp.openById(SHEET_ID);
   var s = ss.getSheetByName('WhatsApp enviados');
   if (!s) {
@@ -472,5 +476,18 @@ function waEnviados(p) {
   var lista = fin > 1 ? s.getRange(2, 1, fin - 1, 2).getValues() : [];
   var enviados = {};
   lista.forEach(function (r) { if (r[0]) enviados[Number(r[0])] = String(r[1] || ''); });
-  return { ok: true, enviados: enviados };
+  var out = { ok: true, enviados: enviados };
+  if (p.lista && clave) out.personas = waPersonas_(ss);
+  return out;
+}
+
+/** La lista de personas a invitar: pestaña "WhatsApp lista" (N° fijo por persona). Solo se entrega con la clave. */
+function waPersonas_(ss) {
+  var s = ss.getSheetByName('WhatsApp lista');
+  if (!s || s.getLastRow() < 2) return [];
+  return s.getRange(2, 1, s.getLastRow() - 1, 8).getDisplayValues()
+    .filter(function (r) { return r[0] && r[2]; })
+    .map(function (r) {
+      return { n: Number(r[0]), nombre: r[1], full: r[2], tel: String(r[3]).replace(/\D/g, ''), lang: r[4] === 'EN' ? 'EN' : 'ES', pais: r[5], ed: r[6], email: r[7] };
+    });
 }

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Acronest · Invitaciones por WhatsApp</title>
+<style>
+  :root{--bg:#0d0d16;--card:#171724;--ink:#f3efe6;--muted:#9a95a8;--gold:#eaa137;--wa:#1fa855;--line:#2a2a3c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:24px 16px}
+  main{max-width:760px;margin:auto}
+  h1{font-size:24px;margin:0 0 4px;color:var(--gold)}
+  p.sub{color:var(--muted);margin:0 0 20px}
+  .tabs{display:flex;gap:8px;margin-bottom:10px}
+  .tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+  .tabs button.on{border-color:var(--gold);color:var(--gold)}
+  label{font-weight:600;font-size:14px;display:block;margin-bottom:6px}
+  textarea{width:100%;min-height:330px;border:1px solid var(--line);border-radius:12px;padding:14px;font:inherit;background:var(--card);color:var(--ink)}
+  textarea[hidden]{display:none}
+  .hint{font-size:13px;color:var(--muted);margin:6px 0 24px}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+  .bar input{flex:1;min-width:180px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+  .bar select{padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+  .count{font-size:14px;color:var(--muted);margin:0 0 10px}
+  ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;align-items:center;gap:12px}
+  li.sent{opacity:.45}
+  .num{min-width:28px;text-align:right;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+  .who{flex:1;min-width:0}
+  .who b{display:block}
+  .who small{color:var(--muted)}
+  .lang{font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;color:var(--gold)}
+  a.wa{background:var(--wa);color:#fff;text-decoration:none;font-weight:600;padding:9px 14px;border-radius:999px;white-space:nowrap;font-size:14px}
+  .nowa{color:var(--muted);font-size:13px;white-space:nowrap}
+  .estado{font-weight:700;font-size:17px;padding:14px 16px;border-radius:12px;margin:0 0 12px;background:#2a2a3c;color:var(--muted)}
+  .estado.ok{background:rgba(31,168,85,.18);border:1px solid var(--wa);color:#5fe08f}
+  .estado.mal{background:rgba(220,60,60,.18);border:1px solid #dc3c3c;color:#ff8a8a}
+  .me{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}
+  .me span{flex:1;min-width:200px;font-weight:600}
+  .me button{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+  .me button.on{background:var(--gold);border-color:var(--gold);color:#1a1206}
+  .me.falta{border-color:var(--gold)}
+  .done{background:rgba(31,168,85,.15);border:1px solid var(--wa);color:#5fe08f;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap;font-size:14px}
+  li.sent{opacity:.75;border-color:rgba(31,168,85,.5)}
+  li.sent .who b{text-decoration:line-through;text-decoration-color:rgba(255,255,255,.35)}
+  #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--wa);color:#fff;font-weight:700;padding:12px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;transition:opacity .2s;pointer-events:none}
+  #toast.show{opacity:1}
+  .by{font-size:12px;color:var(--wa);font-weight:600}
+  button.undo{background:none;border:0;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline;padding:0}
+</style>
+</head>
+<body>
+<main>
+  <h1>WhatsApp a la familia Acronest</h1>
+  <div class="estado" id="estado">Conectando…</div>
+  <p class="sub">Personas que vinieron a alguna edición (2024, 2025 y 2026). Página privada: solo funciona con el link que tiene la clave; no la compartas. Tocá "Enviar" y se abre WhatsApp con el mensaje listo, con su nombre y en su idioma; revisalo y mandalo.</p>
+
+  <div class="tabs">
+    <button type="button" data-l="ES" class="on">Mensaje en español</button>
+    <button type="button" data-l="EN">Mensaje en inglés</button>
+  </div>
+  <label for="msg-ES">Mensaje (podés editarlo; <code>[nombre]</code> se reemplaza solo)</label>
+  <textarea id="msg-ES">¡Hola [nombre]! 🌙✨
+
+Gracias por haber sido parte de Acronest. Cada edición la hacemos entre todas las personas que vienen, y tú fuiste parte de esa magia.
+
+Queremos invitarte a la 4ª edición: *del 7 al 11 de julio de 2027* en el Cortijo Casería del Mercado, en Las Alpujarras (Granada).
+
+🎁 Por ser parte de la familia Acronest: *si reservas tu lugar antes del 15 de febrero, tienes 20 € de descuento.* Vale para ti y para una persona más con quien quieras compartirlo.
+
+Al inscribirte, escribe "Familia Acronest" en "¿Tienes un código de descuento?".
+
+Toda la info y la inscripción:
+➡️ https://acronestfest.com
+
+¡Ojalá nos volvamos a encontrar! 🤸
+Coni y Rober</textarea>
+  <textarea id="msg-EN" hidden>Hi [nombre]! 🌙✨
+
+Thank you for being part of Acronest. Every edition is made by everyone who comes, and you were part of that magic.
+
+We'd love to invite you to our 4th edition: *7–11 July 2027* at Cortijo Casería del Mercado, in Las Alpujarras (Granada, Spain).
+
+🎁 As part of the Acronest family: *book your place before 15 February and get €20 off.* It's valid for you and for one more person you'd like to share it with.
+
+When you sign up, write "Acronest family" in "Do you have a discount code?".
+
+All the info and sign-up:
+➡️ https://acronestfest.com
+
+Hope to see you again! 🤸
+Coni & Rober</textarea>
+  <div class="hint">Los asteriscos (*así*) salen en negrita en WhatsApp. Cada persona recibe el mensaje de su idioma (ES o EN). Las que ya se enviaron quedan grisadas, con quién las mandó: Rober y Coni ven lo mismo (se actualiza solo cada 20 segundos). Los cambios que hagas al texto también se guardan en este navegador.</div>
+
+  <div class="me" id="me">
+    <span>¿Quién envía desde esta computadora?</span>
+    <button type="button" data-who="Rober">Rober</button>
+    <button type="button" data-who="Coni">Coni</button>
+  </div>
+  <div class="bar">
+    <input type="search" id="q" placeholder="Buscar por nombre o país…">
+    <select id="f">
+      <option value="all">Todas</option>
+      <option value="pending">Sin enviar</option>
+      <option value="sent">Enviadas</option>
+      <option value="ES">Solo español</option>
+      <option value="EN">Solo inglés</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <ul id="list"></ul>
+</main>
+<script>
+let PEOPLE = []; // llega desde la planilla, solo con la clave del link
+
+const ONLY = null; // en los archivos de cada uno: [desde, hasta]
+let WHO = ""; // quién envía desde esta computadora (se elige arriba y se recuerda)
+try { WHO = localStorage.getItem("acronest-wa-quien") || ""; } catch (e) {}
+function paintMe() {
+  document.querySelectorAll("#me button").forEach(b => b.classList.toggle("on", b.dataset.who === WHO));
+  document.getElementById("me").classList.toggle("falta", !WHO);
+}
+document.querySelectorAll("#me button").forEach(b => b.addEventListener("click", () => {
+  WHO = b.dataset.who; try { localStorage.setItem("acronest-wa-quien", WHO); } catch (e) {} paintMe();
+}));
+paintMe();
+const toast = document.createElement("div"); toast.id = "toast"; document.body.append(toast);
+function aviso(t) { toast.textContent = t; toast.classList.add("show"); clearTimeout(aviso.t); aviso.t = setTimeout(() => toast.classList.remove("show"), 2500); }
+// Los enviados se guardan en la planilla de Acronest (solo el número de la lista), así Rober y Coni ven lo mismo.
+const API = "https://script.google.com/macros/s/AKfycbwLyKn5WNf2My2HKGJzTMWqv3qb-18-fRrMUCCd4Y3X6uOSFXy88QXy_oO-PlpNa1bq/exec";
+const KEY = "acronest-wa-sent2", KEYMSG = "acronest-wa-msg-";
+const msgs = { ES: document.getElementById("msg-ES"), EN: document.getElementById("msg-EN") };
+const list = document.getElementById("list");
+let checked = false;
+let sent = {}, online = false; // { número: "Rober" | "Coni" | "" }
+try { sent = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+
+// Segunda forma de conectarse, para navegadores que no dejan leer datos desde un archivo abierto con doble clic
+function porScript(url) {
+  return new Promise((ok, mal) => {
+    const cb = "acroWa" + Date.now() + Math.floor(Math.random() * 1000);
+    const s = document.createElement("script");
+    const fin = () => { delete window[cb]; s.remove(); clearTimeout(t); };
+    const t = setTimeout(() => { fin(); mal(new Error("tiempo")); }, 15000);
+    window[cb] = j => { fin(); ok(j); };
+    s.onerror = () => { fin(); mal(new Error("script")); };
+    s.src = url + "&callback=" + cb;
+    document.head.append(s);
+  });
+}
+let modo = "fetch";
+// La clave viene en el link (después de #k=) y queda guardada en este navegador
+let CLAVE = (location.hash.match(/k=([\w-]+)/) || [])[1] || "";
+try { if (CLAVE) localStorage.setItem("acronest-wa-clave", CLAVE); else CLAVE = localStorage.getItem("acronest-wa-clave") || ""; } catch (e) {}
+let sinClave = false;
+async function sync(params) {
+  const url = API + "?action=wa&key=" + encodeURIComponent(CLAVE) + (PEOPLE.length ? "" : "&lista=1") + (params || "");
+  let j = null;
+  if (modo === "fetch") {
+    try { j = await (await fetch(url)).json(); } catch (e) { modo = "script"; }
+  }
+  if (!j) { try { j = await porScript(url); } catch (e) { j = null; } }
+  checked = true;
+  sinClave = !!(j && j.error === "clave");
+  if (j && j.ok) {
+    sent = j.enviados || {}; online = true; save();
+    if (j.personas && j.personas.length) PEOPLE = j.personas;
+  } else online = false;
+  render();
+}
+sync();
+setInterval(sync, 20000);
+["ES","EN"].forEach(l => { try { const s = localStorage.getItem(KEYMSG + l); if (s) msgs[l].value = s; } catch (e) {} });
+
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  ["ES","EN"].forEach(l => msgs[l].hidden = l !== b.dataset.l);
+  document.querySelector('label[for^="msg"]').htmlFor = "msg-" + b.dataset.l;
+}));
+
+function save() { try { localStorage.setItem(KEY, JSON.stringify(sent)); } catch (e) {} }
+
+function render() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const f = document.getElementById("f").value;
+  list.innerHTML = "";
+  let shown = 0;
+  PEOPLE.forEach((p, i) => {
+    const id = p.n;
+    const isSent = id in sent;
+    if (q && !(p.full + " " + p.pais).toLowerCase().includes(q)) return;
+
+    if (f === "pending" && isSent) return;
+    if (f === "sent" && !isSent) return;
+    if ((f === "ES" || f === "EN") && p.lang !== f) return;
+    shown++;
+    const li = document.createElement("li");
+    if (isSent) li.className = "sent";
+    const num = document.createElement("span"); num.className = "num"; num.textContent = p.n;
+    li.append(num);
+    const who = document.createElement("div"); who.className = "who";
+    const b = document.createElement("b"); b.textContent = p.full;
+    const tag = document.createElement("span"); tag.className = "lang"; tag.textContent = p.lang; b.append(tag);
+    const sm = document.createElement("small");
+    sm.textContent = (p.tel ? "+" + p.tel + " · " : "") + p.pais + " · " + p.ed;
+    who.append(b, sm);
+    if (isSent) {
+      const u = document.createElement("button"); u.className = "undo"; u.type = "button"; u.textContent = "desmarcar";
+      u.addEventListener("click", () => {
+        if (!confirm("¿Desmarcar a " + p.full + "? Volverá a aparecer como sin enviar para los dos.")) return;
+        delete sent[id]; save(); render(); sync("&n=" + id + "&off=1");
+      });
+      who.append(document.createElement("br"), u);
+    }
+    li.append(who);
+    if (isSent) {
+      const d = document.createElement("span"); d.className = "done"; d.textContent = "✓ ENVIADO" + (sent[id] ? " · " + sent[id] : "");
+      li.append(d);
+    } else if (p.tel) {
+      const a = document.createElement("a"); a.className = "wa"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Enviar";
+      const text = msgs[p.lang].value.replaceAll("[nombre]", p.nombre);
+      a.href = `https://api.whatsapp.com/send?phone=${p.tel}&text=${encodeURIComponent(text)}`;
+      a.addEventListener("click", ev => {
+        if (!WHO) { ev.preventDefault(); aviso("Primero elige arriba quién envía: Rober o Coni"); document.getElementById("me").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
+        sent[id] = WHO; save(); setTimeout(render, 300); aviso("✓ " + p.nombre + " marcado como enviado");
+        sync("&n=" + id + "&quien=" + encodeURIComponent(WHO));
+      });
+      li.append(a);
+    } else {
+      const s = document.createElement("span"); s.className = "nowa"; s.textContent = p.email ? "Sin WhatsApp · " + p.email : "Sin WhatsApp";
+      li.append(s);
+    }
+    list.append(li);
+  });
+  const mine = PEOPLE.map(p => ({ p, n: p.n }));
+  const withTel = mine.filter(x => x.p.tel).length;
+  const nSent = mine.filter(x => x.p.tel && x.n in sent).length;
+  const allSent = PEOPLE.filter(p => p.tel && p.n in sent).length;
+  document.getElementById("count").textContent = `${mine.length} personas (${withTel} con WhatsApp) · ${nSent} enviadas · faltan ${withTel - nSent} · mostrando ${shown}`
+    + (ONLY ? ` · entre los dos: ${allSent} de ${PEOPLE.filter(p => p.tel).length}` : "")
+;
+  const est = document.getElementById("estado");
+  if (!checked) { est.className = "estado"; est.textContent = "Conectando…"; return; }
+  est.className = "estado " + (online ? "ok" : "mal");
+  est.textContent = online
+    ? "✓ Conectado: Rober y Coni ven lo mismo · " + allSent + " de " + PEOPLE.filter(p => p.tel).length + " enviados entre los dos"
+    : sinClave || !CLAVE
+      ? "✗ Falta la clave: abre el link completo que te pasó Rober."
+      : "✗ Sin conexión: revisa internet y vuelve a abrir el link.";
+}
+["ES","EN"].forEach(l => msgs[l].addEventListener("input", () => { try { localStorage.setItem(KEYMSG + l, msgs[l].value); } catch (e) {} render(); }));
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("f").addEventListener("change", render);
+render();
+</script>
+</body>
+</html>
