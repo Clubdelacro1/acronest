@@ -250,6 +250,11 @@ function doGet(e) {
     if (e && e.parameter && e.parameter.action === 'crono') out = getCrono();
     if (e && e.parameter && e.parameter.action === 'wa') out = waEnviados(e.parameter);
   } catch (err) { out = { ok: false, error: String(err) }; }
+  // Para la lista de WhatsApp abierta como archivo (Safari y otros no dejan leer JSON desde un archivo local)
+  var cb = e && e.parameter && e.parameter.callback;
+  if (cb && /^[A-Za-z_$][\w$]{0,40}$/.test(cb)) {
+    return ContentService.createTextOutput(cb + '(' + JSON.stringify(out) + ');').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
 
