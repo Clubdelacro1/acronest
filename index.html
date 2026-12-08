@@ -232,6 +232,8 @@
   .nest .left{align-self:flex-start;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#000;background:var(--peach);border-radius:999px;padding:5px 10px;margin-top:-2px}
   .nest .price{font-family:"Instrument Serif",serif;font-size:1.4rem;color:var(--peach);border-top:1px solid var(--line);padding-top:12px}
   .nest .price b{font-weight:400;font-size:2.4rem;line-height:1}
+  .nest .price s.was{font-size:1.15rem;color:var(--muted);text-decoration-thickness:2px;margin-right:10px;opacity:.75}
+  .seb-note{margin:-18px 0 30px;font-size:.85rem;color:var(--peach)}
   .nest .price small{display:block;font-family:Archivo,sans-serif;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
   .nest.love{border-color:rgba(234,161,55,.45)}
   .nest .book{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);opacity:.75;transition:opacity .3s}
@@ -532,16 +534,17 @@
     <h2 class="reveal" data-t="tk.title" data-html>Choose<br>your <span class="it grad">nest</span></h2>
     <p class="lead reveal" data-t="tk.text">5 days, 4 nights. Every ticket includes all activities, accommodation, daily meals, snacks and drinks.</p>
     <div class="mode reveal" role="tablist">
-      <button class="on" data-mode="solo" data-t="tk.solo">Launch promo</button>
+      <button class="on" data-mode="solo" data-t="tk.solo">Super Early Bird</button>
       <button data-mode="duo" data-t="tk.duo" hidden>Promo duo · for two</button>
     </div>
+    <p class="seb-note reveal" data-t="tk.seb">Until 7 March or the first 20 places, whichever comes first.</p>
     <div class="nests reveal">
-      <a class="nest" href="inscripcion.html?nest=Outdoor%20nest" data-solo="400"><h3 data-t="n1.t">Outdoor Nest</h3><p data-t="n1.p">Camping in your tent or campervan. Shared toilets and showers.</p><div class="price">€<b>400</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
-      <a class="nest" data-code="8-person nest" href="inscripcion.html?nest=8-person%20nest" data-solo="440"><h3 data-t="n2.t">8-Person Nest</h3><p data-t="n2.p">Shared dorm for 8. Shared toilets and showers.</p><span class="left" hidden></span><div class="price">€<b>440</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
-      <a class="nest" data-code="4-person nest" href="inscripcion.html?nest=4-person%20nest" data-solo="460"><h3 data-t="n3.t">4-Person Nest</h3><p data-t="n3.p">Room for 4 with a double bed and 2 single beds (one room has 4 singles). You choose your bed when you register. Shared toilets and showers.</p><span class="left" hidden></span><div class="price">€<b>460</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
-      <a class="nest" data-code="2-person nest" href="inscripcion.html?nest=2-person%20nest" data-solo="480"><h3 data-t="n4.t">2-Person Nest · Couples</h3><p data-t="n4.p">Room for 2 with a double bed, couples only. Shared toilets and showers.</p><span class="left" hidden></span><div class="price">€<b>480</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
-      <a class="nest" data-code="2-person twin nest" href="inscripcion.html?nest=2-person%20twin%20nest" data-solo="480"><h3 data-t="n6.t">2-Person Nest · Twin</h3><p data-t="n6.p">Room for 2 with two single beds. Shared toilets and showers.</p><span class="left" hidden></span><div class="price">€<b>480</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
-      <a class="nest love" data-code="Love nest" href="inscripcion.html?nest=Love%20nest" data-solo="500"><h3>Love Nest</h3><p data-t="n5.p">Private room for 2 with a double bed and private bathroom.</p><span class="left" hidden></span><div class="price">€<b>500</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
+      <a class="nest" href="inscripcion.html?nest=Outdoor%20nest" data-solo="380"><h3 data-t="n1.t">Outdoor Nest</h3><p data-t="n1.p">Camping in your tent or campervan. Shared toilets and showers.</p><div class="price"><s class="was">€440</s>€<b>380</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
+      <a class="nest" data-code="8-person nest" href="inscripcion.html?nest=8-person%20nest" data-solo="420"><h3 data-t="n2.t">8-Person Nest</h3><p data-t="n2.p">Shared dorm for 8. Shared toilets and showers.</p><span class="left" hidden></span><div class="price"><s class="was">€480</s>€<b>420</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
+      <a class="nest" data-code="4-person nest" href="inscripcion.html?nest=4-person%20nest" data-solo="440"><h3 data-t="n3.t">4-Person Nest</h3><p data-t="n3.p">Room for 4 with a double bed and 2 single beds (one room has 4 singles). You choose your bed when you register. Shared toilets and showers.</p><span class="left" hidden></span><div class="price"><s class="was">€500</s>€<b>440</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
+      <a class="nest" data-code="2-person nest" href="inscripcion.html?nest=2-person%20nest" data-solo="460"><h3 data-t="n4.t">2-Person Nest · Couples</h3><p data-t="n4.p">Room for 2 with a double bed, couples only. Shared toilets and showers.</p><span class="left" hidden></span><div class="price"><s class="was">€520</s>€<b>460</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
+      <a class="nest" data-code="2-person twin nest" href="inscripcion.html?nest=2-person%20twin%20nest" data-solo="460"><h3 data-t="n6.t">2-Person Nest · Twin</h3><p data-t="n6.p">Room for 2 with two single beds. Shared toilets and showers.</p><span class="left" hidden></span><div class="price"><s class="was">€520</s>€<b>460</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
+      <a class="nest love" data-code="Love nest" href="inscripcion.html?nest=Love%20nest" data-solo="480"><h3>Love Nest</h3><p data-t="n5.p">Private room for 2 with a double bed and private bathroom.</p><span class="left" hidden></span><div class="price"><s class="was">€540</s>€<b>480</b><small data-t="tk.pp">per person</small></div><span class="book" data-t="tk.book">Book this nest →</span></a>
     </div>
     <a href="inscripcion.html" class="btn fill reveal" id="buy"><span data-t="tk.cta">Register now</span><span class="arr">→</span></a>
     <p class="deposit reveal" data-t="tk.dep">A €100 deposit by bank transfer secures your place. The rest in cash on arrival or in 3 installments.</p>
@@ -652,7 +655,7 @@ var ES = {
   "ven.l1":"Dónde","ven.l2":"Alojamiento","ven.v2":"Incluido, con acceso a todas las instalaciones del lugar","ven.l5":"Talleres","ven.v5":"Todos los talleres","ven.l3":"Comida","ven.v3":"Pensión completa: desayuno, almuerzo y cena · buffet","ven.l4":"Cómo llegar","ven.v4":"Cómo llegar ↗",
   "gal.eyebrow":"Ediciones anteriores","gal.title":"Así<br>se <span class=\"it grad\">vive</span>",
   "tk.eyebrow":"Entradas · 2027","tk.title":"Elige<br>tu <span class=\"it grad\">nido</span>","tk.text":"5 días, 4 noches. Cada entrada incluye todas las actividades, alojamiento, comidas diarias, snacks y bebidas.",
-  "tk.solo":"Promo lanzamiento","tk.book":"Reservar este nido →","tk.duo":"Promo dúo · para dos","tk.pp":"por persona","tk.p2":"para dos",
+  "tk.solo":"Super Early Bird","tk.seb":"Hasta el 7 de marzo o los 20 primeros cupos, lo que suceda primero.","tk.book":"Reservar este nido →","tk.duo":"Promo dúo · para dos","tk.pp":"por persona","tk.p2":"para dos",
   "n1.t":"Nido exterior","n1.p":"Acampada en tu tienda o camper. Baños y duchas compartidos.",
   "n2.t":"Nido de 8","n2.p":"Habitación compartida para 8. Baños y duchas compartidos.",
   "n3.t":"Nido de 4","n3.p":"Habitación para 4 con 1 cama de matrimonio y 2 individuales (una tiene 4 individuales). Eliges tu cama al inscribirte. Baños y duchas compartidos.",
